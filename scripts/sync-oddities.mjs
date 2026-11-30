@@ -13,6 +13,7 @@ const SITES = {
   bowerbird: { from: join(dev, 'bowerbird-site'), files: ['index.html', 'style.css', 'main.js', 'assets'] },
   // Built output: run `node build.mjs` in solar-terminal-site first.
   'solar-terminal': { from: join(dev, 'solar-terminal-site', 'site'), files: ['.'] },
+  nomos: { from: join(dev, 'nomos-site'), files: ['index.html', 'style.css', 'favicon.svg', 'js', 'data', 'feeds'] },
 };
 
 for (const [slug, { from, files }] of Object.entries(SITES)) {

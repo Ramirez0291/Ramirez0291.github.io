@@ -14,6 +14,19 @@ export const ODDITIES: {
   desc: Record<Lang, string>;
 }[] = [
   {
+    id: 'nomos',
+    href: '/nomos/',
+    date: '2026-11',
+    siteLang: 'zh',
+    name: { zh: 'NOMOS 诺摩斯', en: 'NOMOS', ja: 'NOMOS' },
+    kind: { zh: '虚构安保集团的门户网站', en: 'Portal of a fictional security group', ja: '架空の警備グループのポータル' },
+    desc: {
+      zh: '一家城市安保集团，卖路灯感知节点、楼宇热成像，和一纸 99.9999% 可用性合同。门面写给市政采购和保险公司看，监控画面里的每个路人却都能点开：前科、体温、精神科记录，偶尔还有不该被知道的事。最后一份档案是你自己的。',
+      en: 'A city security group that sells streetlight sensor nodes, thermal imaging for buildings, and a 99.9999% availability contract. The copy is written for city procurement and insurers, but every passer-by in the camera feeds can be opened: prior record, body temperature, psychiatric visits, and now and then something nobody should know. The last file is yours.',
+      ja: '街灯センサーノードと建物サーモグラフィ、そして可用性 99.9999% の契約を売る都市警備グループ。文面は自治体の調達担当と保険会社向けなのに、監視映像に映る通行人は誰でも開ける。前科、体温、精神科の受診歴、ときには誰も知るはずのないことまで。最後のファイルはあなた自身のものだ。',
+    },
+  },
+  {
     id: 'solar-terminal',
     href: '/solar-terminal/',
     date: '2026-11',

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="诺摩斯基础安保集团观测档案与接入标准。">
+  <title>NOMOS_GRID｜诺摩斯基础安保集团</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>(function (h) { if (h >= 23 || h < 5) document.documentElement.classList.add('late'); }(new Date().getHours()));</script>
+  <script defer src="data/scenes.js"></script>
+  <script defer src="data/subjects.js"></script>
+  <script defer src="js/media.js"></script>
+  <script defer src="js/feed.js"></script>
+  <script defer src="js/telemetry.js"></script>
+  <script defer src="js/fault.js"></script>
+  <script defer src="js/assess.js"></script>
+  <script defer src="js/solutions.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="telemetry">
+    <div class="telemetry-brand">
+      <span>N.I.C. // GRID_CONTROL_PORTAL</span>
+      <button class="dot-button" type="button" data-fault-trigger aria-label="主网运行状态"><span class="red-dot" data-red></span></button>
+    </div>
+    <div class="telemetry-metrics">
+      <span>NODES_ONLINE: <b id="nodes-online">14,820,419</b></span>
+      <span>YTD_AVAILABILITY: <b>99.999938%</b></span>
+      <span class="fault-metric">FAULT_BUDGET_LEFT: <b data-budget>19.442s</b></span>
+    </div>
+    <div class="telemetry-pointer" id="pointer-readout">PTR_X: 0000 | PTR_Y: 0000 | VEL: 0.00px/ms</div>
+  </header>
+
+  <aside class="rail" aria-label="访客遥测">
+    <div class="rail-static">
+      <h2>访客遥测</h2>
+      <div id="rail-hash"><span class="rail-hash-label">VISITOR_HASH: </span><span id="rail-hash-value"></span></div>
+      <div id="rail-viewport"></div>
+      <div id="rail-timezone"></div>
+    </div>
+    <div class="rail-status">
+      <span id="rail-latest" class="rail-latest"></span>
+      <span id="rail-input">INPUT_PATTERN: ORGANIC (98.7%)</span>
+    </div>
+    <div class="rail-stream" id="rail-stream" aria-hidden="true"></div>
+  </aside>
+
+  <div class="shell">
+    <nav class="shell-nav panel-seam" aria-label="门户导航">
+      <a class="wordmark" href="#observation"><strong>NOMOS</strong> <span>诺摩斯基础安保集团</span></a>
+      <div class="nav-links">
+        <a href="#observation">01 观测切片</a>
+        <a href="#assess">02 个体评估</a>
+        <a href="#solutions">03 解决方案</a>
+        <a href="#inspector">04 解构观测台</a>
+        <a href="#nodes">05 感知节点</a>
+        <a href="#standards">06 接入标准</a>
+        <a href="#appendix">07 技术附录</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="observation" data-dwell="01_OBSERVATION" aria-labelledby="hero-heading">
+        <div class="feed hero-feed panel-seam" id="hero-feed">
+          <div class="hero-copy panel-seam">
+            <h1 id="hero-heading">全域物理感知与异常负载清除</h1>
+            <p>覆盖 148 座城市低压电网、公共走廊与物流节点。平均热源异常处置耗时 19 分 42 秒。<span class="pr" data-true="清零未报备离线算力">维护社区用电与消防安全</span>。</p>
+            <p class="hero-disclaimer">依据合规协议 v4.2，生物面部及情绪特征已执行不可逆几何折叠。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="assess" class="section panel-seam" data-dwell="02_ASSESSMENT" aria-labelledby="assess-heading">
+        <div class="section-heading">
+          <h2 id="assess-heading"><span class="section-number">02</span> 个体评估</h2>
+          <p>点按画面中的任意一个人，或从编号中选择，即可查看节点出具的综合危险度评估。每一项得分都附有依据。</p>
+          <p class="assess-reassure">请放心，被评估者不会收到任何通知。</p>
+        </div>
+        <div class="assess-grid">
+          <div class="assess-stage">
+            <div class="feed assess-feed panel-seam" id="assess-feed" role="img" aria-label="CAM_OSK-NSN-0907 实时画面：商店街入口的人行横道，十一名行人"></div>
+            <div class="subject-index" role="group" aria-label="个体编号，按危险度从高到低排列"></div>
+            <p class="assess-note">为方便您阅读，编号已按危险度从高到低排列。最后一项是您。</p>
+          </div>
+          <div class="dossier-host" id="assess-dossier"></div>
+        </div>
+        <p class="visually-hidden" id="assess-live" aria-live="polite"></p>
+      </section>
+
+      <section id="solutions" class="section panel-seam" data-dwell="03_SOLUTIONS" aria-labelledby="solutions-heading">
+        <div class="section-heading">
+          <h2 id="solutions-heading"><span class="section-number">03</span> 解决方案</h2>
+          <p>四项方案按同一服务等级协议交付，费用按验收通过的节点数量结算。</p>
+        </div>
+        <div class="solutions-ledger">
+          <div class="solution">
+            <h3 class="solution-heading">
+              <button type="button" class="solution-toggle" id="sol-01-toggle" data-solution="SOL-01" aria-expanded="false" aria-controls="sol-01-body" aria-labelledby="sol-01-code sol-01-title" aria-describedby="sol-01-summary sol-01-metrics">
+                <span class="solution-code" id="sol-01-code">SOL-01</span>
+                <span class="solution-title" id="sol-01-title">建筑电气安全与异常热负荷防灾</span>
+                <span class="solution-summary" id="sol-01-summary">依托路灯热成像、声纹采集盒与低压电网遥测，提前<span class="pr" data-true="清零离线本地推理节点">阻断老旧线路过载与违规大功率作业引发的电气火灾</span>。</span>
+                <span class="solution-metrics" id="sol-01-metrics"><span>火险赔付降幅 -91.4%</span><span>自动断电响应 ≤ 19m42s</span></span>
+                <span class="solution-marker" aria-hidden="true">[+]</span>
+              </button>
+            </h3>
+            <div class="solution-body" id="sol-01-body" role="region" aria-labelledby="sol-01-toggle" hidden>
+              <div class="solution-shell">
+                <h4>标准交付件</h4>
+                <table class="grid-table" aria-label="SOL-01 标准交付件">
+                  <thead><tr><th scope="col">项目</th><th scope="col">规格</th><th scope="col">数量 / 单位</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">室外双光谱感知节点</th><td>可见光与热成像，按点位验收</td><td>N 台</td></tr>
+                    <tr><th scope="row">配电箱电流互感器</th><td>按支路额定电流选型</td><td>每支路 1 组</td></tr>
+                    <tr><th scope="row">辖区消防/电网直连工单通道</th><td>险情派单与受理回执</td><td>每辖区 1 路</td></tr>
+                  </tbody>
+                </table>
+                <h4>合规说明</h4>
+                <p>物业与供电运维方在验收时签认接入回路、隔离范围及处置权限。险情工单、断电回执和复电记录随节点台账归档，供消防复核和保险查勘。</p>
+              </div>
+              <div class="solution-snapshot">
+                <h4>底层触发阈值快照</h4>
+                <p class="solution-snapshot-label" lang="en">THRESHOLD_SNAPSHOT // RULE_SET <span>SOL-01</span></p>
+                <div class="feed solution-feed" data-scene="sol-01" role="img" aria-label="SOL-01 节点画面"></div>
+                <div class="solution-rules" lang="en">
+                  <div>RULE_SET: THERMAL_LOAD_PURGE_V4</div>
+                  <div>&gt; CONSTANT_NIGHT_DRAW (01:00-05:00) &gt; 2.20kW [FLAG: NON_RESIDENTIAL]</div>
+                  <div>&gt; ACOUSTIC_HARMONIC: 4,200–11,000 RPM (BLOWER_PROFILE)</div>
+                  <div class="alert" data-red-text>&gt; DISPATCH_LABEL: "UNLICENSED_HEATING_HAZARD" -&gt; REMOTE_BREAKER_TRIP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="solution">
+            <h3 class="solution-heading">
+              <button type="button" class="solution-toggle" id="sol-02-toggle" data-solution="SOL-02" aria-expanded="false" aria-controls="sol-02-body" aria-labelledby="sol-02-code sol-02-title" aria-describedby="sol-02-summary sol-02-metrics">
+                <span class="solution-code" id="sol-02-code">SOL-02</span>
+                <span class="solution-title" id="sol-02-title">精密器件与重资产物流闭环溯源</span>
+                <span class="solution-summary" id="sol-02-summary">覆盖分拣枢纽、货运卡口与末端载具的物理封装完整性核验，<span class="pr" data-true="阻断未报备算力硬件流入民宅">杜绝高价值电子元件在途掉包</span>与流向失控。</span>
+                <span class="solution-metrics" id="sol-02-metrics"><span>货损率 &lt; 0.0001%</span><span>全链路节点覆盖 148 城</span></span>
+                <span class="solution-marker" aria-hidden="true">[+]</span>
+              </button>
+            </h3>
+            <div class="solution-body" id="sol-02-body" role="region" aria-labelledby="sol-02-toggle" hidden>
+              <div class="solution-shell">
+                <h4>标准交付件</h4>
+                <table class="grid-table" aria-label="SOL-02 标准交付件">
+                  <thead><tr><th scope="col">项目</th><th scope="col">规格</th><th scope="col">数量 / 单位</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">货运险直赔接口</th><td>按运单提交事故凭证并接收理赔回执</td><td>每承保方 1 路</td></tr>
+                    <tr><th scope="row">封签核验节点</th><td>核验交接封签，异常开箱即时告警</td><td>每交接点 1 套</td></tr>
+                    <tr><th scope="row">运输安保验收清单</th><td>冷链温控留档、半导体设备防震封装与签收</td><td>每线路 1 份</td></tr>
+                  </tbody>
+                </table>
+                <h4>合规说明</h4>
+                <p>冷链货物按委托单约定的温区验收。半导体设备按托运方技术附件核验防震包装及封签，两类货物的交接记录均随运单归档，供承保方查勘。</p>
+              </div>
+              <div class="solution-snapshot">
+                <h4>底层触发阈值快照</h4>
+                <p class="solution-snapshot-label" lang="en">THRESHOLD_SNAPSHOT // RULE_SET <span>SOL-02</span></p>
+                <div class="feed solution-feed" data-scene="sol-02" role="img" aria-label="SOL-02 节点画面"></div>
+                <div class="solution-rules" lang="en">
+                  <div>RULE_SET: SILICON_TRANSIT_LOCK</div>
+                  <div>&gt; TRACK_CLASS: HIGH_DENSITY_PCB / HIGH_WATT_PSU / COLD_STORAGE_MEDIA</div>
+                  <div>&gt; ROUTE_DEVIATION &gt; 120m FROM REGISTERED_COMMERCIAL_DOCK</div>
+                  <div class="alert" data-red-text>&gt; CROSS_REF: RESIDENTIAL_DELIVERY_OF_INDUSTRIAL_MASS -&gt; WATCHLIST_TIER_1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="solution">
+            <h3 class="solution-heading">
+              <button type="button" class="solution-toggle" id="sol-03-toggle" data-solution="SOL-03" aria-expanded="false" aria-controls="sol-03-body" aria-labelledby="sol-03-code sol-03-title" aria-describedby="sol-03-summary sol-03-metrics">
+                <span class="solution-code" id="sol-03-code">SOL-03</span>
+                <span class="solution-title" id="sol-03-title">高密度城区动线稳态与公共治安</span>
+                <span class="solution-summary" id="sol-03-summary">针对复杂老旧街区、轨道交通枢纽与高人流走廊提供无盲区全域覆盖，实现走失人员快速找回与极端拥挤事前干预。</span>
+                <span class="solution-metrics" id="sol-03-metrics"><span>街头盗窃降幅 -96.8%</span><span>目标重识别耗时 4.1s</span></span>
+                <span class="solution-marker" aria-hidden="true">[+]</span>
+              </button>
+            </h3>
+            <div class="solution-body" id="sol-03-body" role="region" aria-labelledby="sol-03-toggle" hidden>
+              <div class="solution-shell">
+                <h4>标准交付件</h4>
+                <table class="grid-table" aria-label="SOL-03 标准交付件">
+                  <thead><tr><th scope="col">项目</th><th scope="col">规格</th><th scope="col">数量 / 单位</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">街角感知盒</th><td>抱箍固定于既有灯杆，借用杆内供电</td><td>每点位 1 套</td></tr>
+                    <tr><th scope="row">老街区覆盖图</th><td>逐处验收巷口、急弯与临街通道</td><td>每街区 1 份</td></tr>
+                    <tr><th scope="row">隐私协议 v4.2</th><td>节点侧执行面部几何折叠</td><td>每节点 1 项</td></tr>
+                  </tbody>
+                </table>
+                <h4>合规说明</h4>
+                <p>旧街区改造沿用现有灯杆和管线，保持巷道净宽。隐私协议 v4.2 要求在上报前将面部关键点折叠为不可逆的几何描述，只上报描述与事件编号。</p>
+              </div>
+              <div class="solution-snapshot">
+                <h4>底层触发阈值快照</h4>
+                <p class="solution-snapshot-label" lang="en">THRESHOLD_SNAPSHOT // RULE_SET <span>SOL-03</span></p>
+                <div class="feed solution-feed" data-scene="sol-03" role="img" aria-label="SOL-03 节点画面"></div>
+                <div class="solution-rules" lang="en">
+                  <div>RULE_SET: VARIANCE_COMPRESSION_URBAN</div>
+                  <div class="alert" data-red-text>&gt; UNEXPLAINED_DWELL &gt; 900s (NO_TRANSACT / NO_TRANSIT) -&gt; INTENT_PROBE</div>
+                  <div>&gt; BLIND_SPOT_PROXIMITY_MEETING (OFFLINE_HANDOFF_PROB &gt; 0.62)</div>
+                  <div>&gt; STATUS: REDUCING_BEHAVIORAL_ENTROPY...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="solution">
+            <h3 class="solution-heading">
+              <button type="button" class="solution-toggle" id="sol-04-toggle" data-solution="SOL-04" aria-expanded="false" aria-controls="sol-04-body" aria-labelledby="sol-04-code sol-04-title" aria-describedby="sol-04-summary sol-04-metrics">
+                <span class="solution-code" id="sol-04-code">SOL-04</span>
+                <span class="solution-title" id="sol-04-title">精算风控与保险承保直连协议（<span lang="en">Actuarial API</span>）</span>
+                <span class="solution-summary" id="sol-04-summary">为财产险、工业险与市政承保机构提供 99.9999% 可用性的实时物理风险定价数据源，接入园区享受阶梯式保费减免。</span>
+                <span class="solution-metrics" id="sol-04-metrics"><span>合规客户保费最高 -68%</span><span>API 契约 99.9999% SLA</span></span>
+                <span class="solution-marker" aria-hidden="true">[+]</span>
+              </button>
+            </h3>
+            <div class="solution-body" id="sol-04-body" role="region" aria-labelledby="sol-04-toggle" hidden>
+              <div class="solution-shell">
+                <h4>标准交付件</h4>
+                <table class="grid-table" aria-label="SOL-04 标准交付件">
+                  <thead><tr><th scope="col">项目</th><th scope="col">规格</th><th scope="col">数量 / 单位</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">风险评分接口</th><td>按登记资产与节点查询当前风险评分</td><td>每承保方 1 路</td></tr>
+                    <tr><th scope="row">接入验收记录</th><td>记录字段校验、响应时限及回执编号</td><td>每园区 1 份</td></tr>
+                  </tbody>
+                </table>
+                <h4>风险评分接口</h4>
+                <p>承保方通过 <code>POST /v1/risk-score</code> 提交资产和节点编号。接口返回评分及评估时间，供报价入档。</p>
+                <pre class="solution-json"><code>{
+  "request": {
+    "asset_id": "PK-148-007",
+    "node_id": "OSK-41"
+  },
+  "response": {
+    "risk_score": 0.18,
+    "assessed_at": "2026-11-23T14:32:08+09:00"
+  }
+}</code></pre>
+                <h4>合作承保机构</h4>
+                <ul class="solution-partners">
+                  <li>UW-07 关西财产保险共同体</li>
+                  <li>MIT-3 市政基础设施信托</li>
+                </ul>
+                <h4>合规说明</h4>
+                <p>承保机构仅可查询获授权的资产。评分与评估时间须随报价留档，保费以签发的保单为准。</p>
+              </div>
+              <div class="solution-snapshot">
+                <h4>底层触发阈值快照</h4>
+                <p class="solution-snapshot-label" lang="en">THRESHOLD_SNAPSHOT // RULE_SET <span>SOL-04</span></p>
+                <div class="feed solution-feed" data-scene="sol-04" role="img" aria-label="SOL-04 节点画面"></div>
+                <div class="solution-rules" lang="en">
+                  <div>RULE_SET: MANDATORY_COVERAGE_LEVERAGE</div>
+                  <div class="alert" data-red-text>&gt; NODE_COVERAGE == 100% -&gt; PREMIUM_MULTIPLIER: 0.32x</div>
+                  <div class="alert" data-red-text>&gt; NODE_COVERAGE &lt; 85%  -&gt; CLASSIFY: UNINSURABLE_BLACKBOX_ASSET</div>
+                  <div>&gt; NOTE: OPT_OUT_ECONOMICALLY_NON_VIABLE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="inspector" class="section panel-seam" data-dwell="04_INSPECTOR" aria-labelledby="inspector-heading">
+        <div class="section-heading">
+          <h2 id="inspector-heading"><span class="section-number">04</span> 四层解构观测台</h2>
+          <p>档案保留采集画面、媒介损耗、检测几何与分类日志，供逐层核验。</p>
+        </div>
+        <div class="inspector-grid">
+          <div class="case-list panel-seam" aria-label="观测档案">
+            <button type="button" class="case-button" data-case="inc-0419" aria-pressed="true" aria-controls="case-feed case-log">
+              <span class="case-id">INC-0419</span><strong>未分类的静止</strong>
+              <span lang="en">The Unclassified Stillness</span><span class="case-status">UNRESOLVED</span>
+            </button>
+            <button type="button" class="case-button" data-case="inc-0892" aria-pressed="false" aria-controls="case-feed case-log">
+              <span class="case-id">INC-0892</span><strong>不可靠信号与绝对断言</strong>
+              <span lang="en">Signal Decay vs. Certainty</span><span class="case-status">DISPATCHED</span>
+            </button>
+            <button type="button" class="case-button" data-case="inc-1104" aria-pressed="false" aria-controls="case-feed case-log">
+              <span class="case-id">INC-1104</span><strong>空地残留幻觉</strong>
+              <span lang="en">Residual Presence</span><span class="case-status">OPEN</span>
+            </button>
+          </div>
+          <div class="feed case-feed panel-seam" id="case-feed" aria-label="档案监控画面"></div>
+          <div class="layer-controls panel-seam" aria-label="图层开关">
+            <button type="button" class="layer-switch" role="switch" aria-checked="true" aria-keyshortcuts="0" data-layer="0"><span class="switch-track"></span><span>[L0] RAW_FEED</span><span class="switch-value" aria-hidden="true">ON</span></button>
+            <button type="button" class="layer-switch" role="switch" aria-checked="true" aria-keyshortcuts="1" data-layer="1"><span class="switch-track"></span><span>[L1] MEDIA_DECAY</span><span class="switch-value" aria-hidden="true">ON</span></button>
+            <button type="button" class="layer-switch" role="switch" aria-checked="true" aria-keyshortcuts="2" data-layer="2"><span class="switch-track"></span><span>[L2] MACHINE_GEOMETRY</span><span class="switch-value" aria-hidden="true">ON</span></button>
+            <button type="button" class="layer-switch" role="switch" aria-checked="true" aria-keyshortcuts="3" data-layer="3"><span class="switch-track"></span><span>[L3] TAXONOMY_LOG</span><span class="switch-value" aria-hidden="true">ON</span></button>
+          </div>
+          <div class="case-log panel-seam" id="case-log" aria-label="分类日志" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section id="nodes" class="section panel-seam" data-dwell="05_NODES" aria-labelledby="nodes-heading">
+        <div class="section-heading">
+          <h2 id="nodes-heading"><span class="section-number">05</span> 感知节点</h2>
+          <p>在册节点按下列型号验收，影像采集执行<span class="pr" data-true="剔除无效情绪噪点">全链路生物隐私脱敏</span>。</p>
+        </div>
+        <table class="grid-table node-table">
+          <thead><tr><th scope="col">设备</th><th scope="col">型号</th><th scope="col">采样率</th><th scope="col">功耗</th><th scope="col">在役数量</th><th scope="col">认证</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">路灯感知节点</th><td data-label="型号">NM-L4</td><td data-label="采样率">24 Hz</td><td data-label="功耗">8.2 W</td><td data-label="在役数量">8,214,600</td><td data-label="认证">NIC/P-04</td></tr>
+            <tr><th scope="row">楼宇热成像</th><td data-label="型号">NM-T8</td><td data-label="采样率">9 Hz</td><td data-label="功耗">12.0 W</td><td data-label="在役数量">2,639,812</td><td data-label="认证">NIC/T-08</td></tr>
+            <tr><th scope="row">声纹采集盒</th><td data-label="型号">NM-A2</td><td data-label="采样率">48 kHz</td><td data-label="功耗">3.6 W</td><td data-label="在役数量">1,105,227</td><td data-label="认证">NIC/A-02</td></tr>
+            <tr><th scope="row">智能门禁</th><td data-label="型号">NM-G6</td><td data-label="采样率">10 Hz</td><td data-label="功耗">6.4 W</td><td data-label="在役数量">2,860,780</td><td data-label="认证">NIC/G-06</td></tr>
+          </tbody>
+        </table>
+        <div class="insurance">
+          <strong>承保条款</strong>
+          <p>接入节点保费系数 0.30；未接入节点不予承保。节点留存通行与事故记录，用于<span class="pr" data-true="收敛异常路径偏移">优化公共空间通行效率</span>及<span class="pr" data-true="未接入即无权存在">提升保险理赔效率</span>。</p>
+        </div>
+      </section>
+
+      <div class="technical-grid">
+        <section id="standards" class="section panel-seam" data-dwell="06_STANDARDS" aria-labelledby="standards-heading">
+          <div class="section-heading">
+            <h2 id="standards-heading"><span class="section-number">06</span> 接入标准</h2>
+          </div>
+          <div class="standard-summary">
+            <p>可用性按自然年核算。区域节点采用异地热备，主备切换期间上报中断的时长全额记入当年故障预算。冗余链路须独立供电，以<span class="pr" data-true="压缩碳基行为方差">消除城市运行中的不确定性</span>。</p>
+            <div class="formula" lang="en">A = 1 − Σt<sub>fault</sub> / T<sub>year</sub> ≥ 0.999999 <span>⇒ Σt<sub>fault</sub> ≤ 31.536 s</span></div>
+            <p class="corollary"><span lang="en">COROLLARY 4.2: Spatial modeling precision approaches 1.000000 if and only if behavioral variance within the observed biological population approaches 0.</span><br>
+              （推论 4.2：空间建模精度趋近于 1 的充要条件，是观测域内生物群体的行为方差趋近于 0。）</p>
+          </div>
+          <dl class="interfaces">
+            <div><dt>电力 <code>PWR-IF</code></dt><dd>按秒上报支路电压、电流和有功功率。持续负载偏离备案值时，附表计编号转交配电运维复核。</dd></div>
+            <div><dt>消防 <code>FIRE-IF</code></dt><dd>隐患工单须附节点编号、热源坐标及持续时长。消防端回写受理号后归档。</dd></div>
+            <div><dt>物流 <code>LOG-IF</code></dt><dd>单件热设计功耗超过 300 W 的加速器须在运单标记，交接时核验收货节点的登记编号。</dd></div>
+          </dl>
+        </section>
+
+        <section id="appendix" class="section panel-seam" data-dwell="07_APPENDIX" aria-labelledby="appendix-heading">
+          <div class="section-heading">
+            <h2 id="appendix-heading"><span class="section-number">07</span> 技术附录 / 31.5 秒账本</h2>
+            <p>2026 年度主网中断记录，按发生时间登记。</p>
+          </div>
+          <table class="grid-table ledger">
+            <thead><tr><th scope="col">日期</th><th scope="col">区域节点</th><th scope="col">耗时</th><th scope="col">事由代码</th></tr></thead>
+            <tbody id="ledger-entries">
+              <tr><td>2026-02-06</td><td>KIX-04</td><td>1.408 s</td><td>HOT_PATCH</td></tr>
+              <tr><td>2026-03-19</td><td>TYO-12</td><td>0.772 s</td><td>FAILOVER</td></tr>
+              <tr><td>2026-05-02</td><td>OSA-07</td><td>2.315 s</td><td>REG_JITTER</td></tr>
+              <tr><td>2026-07-21</td><td>NGO-03</td><td>3.601 s</td><td>HOT_PATCH</td></tr>
+              <tr><td>2026-09-14</td><td>FUK-02</td><td>2.348 s</td><td>REG_JITTER</td></tr>
+              <tr><td>2026-11-23</td><td>OSK-41</td><td>1.650 s</td><td>FAILOVER</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="2">年度已用</th><td colspan="2" id="ledger-used">12.094 s</td></tr>
+              <tr><th scope="row" colspan="2">年度剩余</th><td colspan="2" id="ledger-left">19.442 s</td></tr>
+            </tfoot>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer panel-seam">
+      <div class="footer-registration">
+        <span>登记编号 NIC-2026-000148 / 公示档案 v4.2</span>
+        <button class="dot-button" type="button" data-fault-trigger aria-label="档案同步状态"><span class="red-dot" data-red></span></button>
+      </div>
+      <div class="fault-metric">FAULT_BUDGET_LEFT: <b data-budget>19.442s</b></div>
+      <small>虚构作品 · Design &amp; build · <a href="https://rami0291.com/odd/">Rami0291</a></small>
+    </footer>
+  </div>
+
+  <aside class="dossier-drawer" id="dossier-drawer" aria-label="个体评估" hidden>
+    <div class="drawer-bar"><span>个体评估 // <span class="drawer-cam"></span></span><button type="button" class="drawer-close">关闭 [Esc]</button></div>
+    <div class="dossier-host" id="drawer-dossier"></div>
+  </aside>
+  <svg class="filter-bank" aria-hidden="true" width="0" height="0">
+    <filter id="l1-grain"><feTurbulence type="fractalNoise" baseFrequency=".79" numOctaves="2" seed="41" stitchTiles="stitch"/></filter>
+  </svg>
+  <div class="crosshair" id="crosshair" hidden aria-hidden="true">
+    <i class="crosshair-x"></i><i class="crosshair-y"></i>
+    <i class="fixation-box" data-red-stroke hidden></i><span class="fixation-label" hidden></span>
+  </div>
+  <div class="fault-overlay" id="fault-overlay" hidden aria-hidden="true">
+    <div class="fault-terminal"></div><div class="fault-scan" hidden></div>
+    <div class="fault-restored" hidden>CACHE_SANITIZED // SYNC_RESTORED</div>
+  </div>
+</body>
+</html>
