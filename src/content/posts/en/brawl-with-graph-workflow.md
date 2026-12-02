@@ -5,7 +5,7 @@ date: 2026-11-23
 category: notes
 lastVerified: 2026-11-23
 machineTranslated: true
-sourceHash: e5aa6d227ada
+sourceHash: 05d3ff45f3c3
 ---
 
 ## I. It Just Quietly Happened
@@ -73,6 +73,8 @@ Result on deployment (743 lines of product code and 3,819 lines of test code), t
 - **Hard character limits forced out a "compression death loop"**: Task 43 went over the character limit after writing back a cycle record, so to get the word count back under the gate, the Agent revised that brief **24 times**.
 - **"Blind test writing" that doesn't check inventory is digging its own grave**: In deployment, there were 4 formal reworks, all because tests or the brief had errors—during rework the Coder didn't change a line of product code. The worst task saw the Tester, not having checked the existing database schema, write `INSERT OR REPLACE` on a table with no primary key, plus read a column that doesn't exist; 3 sets of held-out tests failed, all bugs in the tests, burning 11 test and review sub-sessions for nothing.
 - **159 tests running green on toy fixtures, missed 4 real defects**: All automated tests ran on newly created empty databases and one or two fake templates, all green the whole way. When the main Agent finally pulled up the page with a production database copy for testing, it blew up 4 huge holes: read-only connections hit an unmigrated old repo, page wouldn't even open; loading 11 real templates in the real environment was painfully slow; list didn't refresh after enqueuing; and one button was written in a different language.
+
+![Coder writing "Defenses added: none" on all 6 handoffs right before the reviewer opens git diff and finds 7 extra guards](../../pic/memes/brawl-defenses-none.png)
 
 No wonder in the [METR randomized controlled trial](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), seasoned open-source developers with AI assistance actually completed tasks 19% slower, but when filling out surveys afterward, everyone felt they were 20% faster.
 

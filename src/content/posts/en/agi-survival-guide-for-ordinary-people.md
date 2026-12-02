@@ -5,7 +5,7 @@ date: 2026-11-11
 category: notes
 lastVerified: 2026-11-11
 machineTranslated: true
-sourceHash: fd79e65e1e38
+sourceHash: 79b12bbeab55
 ---
 
 And I think if we do this right, we can create an age of miracles where humanity is able to solve problems that have eluded us for millennia.  ----Dario Amodei
@@ -31,6 +31,8 @@ Dario Amodei's father died from hepatitis C years back. Then just a few years la
 Think about it: if AI really does crack cancer, Alzheimer's, and all those freakish incurable diseases in ten years, turning them into the medical equivalent of treating a cold, and then you check out before the day new drugs finish their marathon clinical trials, hit affordable prices, and ordinary people get to pop a shot through their health plan——wouldn't that be the absolute worst L?
 
 Here's what I think: the first thing ordinary people should learn preparing for AGI isn't studying documentation. It's getting decent sleep. Skip the sugary boba. Go to the gym after work. Stop ignoring those arrows on your checkup reports. Since we can't fast-forward the actual time clinical trials take, we shouldn't try to outpace algorithms on iteration speed. We need to compete on meat-body depreciation rate. As long as your body's still running, hang on until the day AI solves every terminal illness and makes healthcare cheap enough for ordinary people——that's winning the first half.
+
+![AGI Prep 101: stop racing GPUs on iteration speed—minimize meat-body depreciation until Cyber Hua Tuo takes insurance](../../pic/memes/agi-cyber-hua-tuo.png)
 
 ## 2. Stop being a human connector cable. Go do what you're actually supposed to do.
 
@@ -67,6 +69,8 @@ Anthropic's IPO valuation dropped from their initial 2 trillion dollar float jus
 The most stable way for ordinary people to live has always been multiple escape routes. Keep your day job solid. Learn some skill totally unrelated to your main work in your spare time. Keep cash on hand you can pull out anytime. Have friends you can grab for good food even if the internet dies. Don't push all your chips onto the same table——even if the table gets flipped tomorrow, you can brush yourself off and go have tea at the next café.
 
 If you really don't know what to invest in, just buy Coca-Cola. Even if AI overlords take over the planet tomorrow, even if Nvidia goes bankrupt, humans will always need that little sweet drink dopamine hit.
+
+![Even if AI overlords take over tomorrow, carbon-based life still needs that ice-cold fizzy dopamine hit](../../pic/memes/agi-buy-coca-cola.png)
 
 ## 5. Since the spade's already in your hand, dig whenever you feel like it.
 

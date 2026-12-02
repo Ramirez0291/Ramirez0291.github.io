@@ -5,7 +5,7 @@ date: 2026-10-28
 category: notes
 lastVerified: 2026-10-28
 machineTranslated: true
-sourceHash: 1e140e732882
+sourceHash: 4eb89cada9b8
 ---
 
 ## TL;DR
@@ -49,6 +49,8 @@ Counterexamples naturally accumulate; every time you hit a pitfall you want to a
 ### 2.2 Don't Make It All-in-One: Agents Won't Give You an A for Performance Just Because Your Skill Has More Pages
 
 Take video production as an example: a dozen styles shouldn't be crammed into SKILL.md. How to split depends on **whether the workflow is the same**:
+
+![Your Agent's context window after cramming fifteen styles, fifty counterexamples, and nested references into one mega SKILL.md](../../pic/memes/iterate-skills-bloat.png)
 
 ```mermaid
 flowchart TD

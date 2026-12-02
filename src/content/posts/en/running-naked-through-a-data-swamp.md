@@ -5,7 +5,7 @@ date: 2026-11-21
 category: analysis
 lastVerified: 2026-11-21
 machineTranslated: true
-sourceHash: 0aec31533d47
+sourceHash: a9bf0adb436b
 ---
 
 Another company just plugged a shared drive that hasn't been cleaned in ten years straight into their knowledge base.
@@ -15,6 +15,8 @@ That drive is littered with hundreds of spreadsheets named things like `product_
 Two months later, the AI is running. Every day it retrieves from that drive—which looks like a sorting hub that exploded after Singles' Day—at millisecond speed, with the confident tone of a broadcaster, citing product specs that were obsolete three years ago to answer customer service questions. And because the legacy business system doesn't have a single API, sales reps spend their days opening a web chat, copying in customer requirements, waiting for the AI to spit out some text, then manually copy-pasting it back into the ERP—while casually dropping two lines in the process.
 
 That's what I mean by running naked through a data swamp.
+
+![Ten years of uncleaned shared drive wired straight into RAG: AI citing three-year-old obsolete specs with news-anchor confidence](../../pic/memes/data-swamp-all-in-ai.png)
 
 Sound familiar? The industry is seeing these kinds of wrecks happen in bulk. [RAND's report](https://www.rand.org/) estimates that over 80% of AI projects ultimately fail—the top cause of death is getting the problem statement wrong from day one, followed closely by lacking quality data. [S&P Global's figures](https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results) show that the share of enterprises deciding to abandon most of their AI pilots has skyrocketed from 17% in 2024 to 42% in 2025. In [Gartner's survey](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk), 63% of organizations either lack or are unsure whether they have data management capabilities suitable for AI; based on this, Gartner predicts that by the end of 2026, 60% of AI projects lacking usable data will be canceled outright.
 
@@ -108,6 +110,8 @@ And if someone cuts corners and says 'skip retrieval, just cram the whole folder
 Without programmable interfaces, Agents are stuck trash-talking in a chat box.
 
 A lot of companies excitedly built a dozen internal helper bots, forcing employees to paste business data into templates, then paste results back. Every manual cross-window copy-paste erases the time AI saved, occasionally introduces new line misalignments, and worst of all leaves zero system logging. That's why the more bots you build, the more frontline staff want to quit.
+
+!["Digital transformation" without APIs: AI talks in the chat box, humans work full-time as meat-based clipboards](../../pic/memes/data-swamp-human-api.png)
 
 ### 3. Shadow AI and inescapable legal liability
 

@@ -5,7 +5,7 @@ date: 2026-10-28
 category: notes
 lastVerified: 2026-10-28
 machineTranslated: true
-sourceHash: 1e140e732882
+sourceHash: 4eb89cada9b8
 ---
 
 ## TL;DR
@@ -49,6 +49,8 @@ sourceHash: 1e140e732882
 ### 2.2 大きく万能にしようとしない：ページ数が多くても Agent は高評価をくれない
 
 動画制作を例にすると、十数種類のスタイルを SKILL.md に詰め込むべきではない。どう分けるかは、**作業フローが同じかどうか**で決める。
+
+![十数種類のスタイルと数十個の反例を 1 つの巨大 SKILL.md に詰め込んだときの Agent のコンテキスト現場](../../pic/memes/iterate-skills-bloat.png)
 
 ```mermaid
 flowchart TD

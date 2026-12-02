@@ -5,7 +5,7 @@ date: 2026-10-27
 category: analysis
 lastVerified: 2026-10-27
 machineTranslated: true
-sourceHash: 1a77dc5cb7ce
+sourceHash: 659e0d469b56
 ---
 
 ## TL;DR
@@ -94,6 +94,8 @@ So all training compute is expensed to R&D, while inference compute for free use
 
 My wild speculation: Could Class F shares eventually be held by a future Claude?
 
+![Public Class A shareholders with 1 vote per share—whose votes "generally cannot affect any outcome" per the S-1: "I'm doing my part!"](../../pic/memes/anthropic-class-a-voter.png)
+
 #### Key mechanisms
 - **Public Benefit Corporation obligations.** The certificate of incorporation defines the public purpose as "to develop and maintain advanced AI responsibly, for the enduring benefit of humanity." Directors must balance three interests: shareholder financial returns, the best interests of those significantly impacted by company conduct, and the public purpose.[2]
 - **The LTBT.** This is a Delaware non-charitable purpose trust composed of five trustees with "no financial interest," currently with one vacancy.[2][18] Trustees include chair Neil Buddy Shah (CEO of Clinton Health Initiative), Richard Fontaine (Center for a New American Security), Ben Bernanke (former Fed Chair, joined June 2026), and Harvard physicist Christopher Stubbs (joined October 2026). Trustees cannot hold company securities, and compensation is not tied to company profits.[4] The S-1 emphasizes the LTBT and trustees have "no decision-making power over day-to-day operations or strategy," only responsibility for selecting directors and providing advice.[2]
@@ -143,6 +145,8 @@ On model welfare, Anthropic commits to preserving published model weights and in
 Additionally, they've added terms prohibiting abuse of Claude to the user agreement and allow Claude to decline tasks it doesn't want to do.
 
 "Giving Claude a future seat" is just my speculation, not a recorded fact. Structurally, to make it happen would require amending the certificate, the LTBT trust agreement, or bylaws, which needs trust consent or hitting amendment thresholds. Also, Delaware law requires directors be natural persons, so a more realistic form might be "formally soliciting model input" procedures rather than having a model serve as director.
+
+![Delaware corporate law requires directors to be natural persons—so maybe a formal "advisory seat" for Claude first](../../pic/memes/anthropic-claude-board-seat.png)
 
 ## Last: Should You Buy? All In or Not?
 

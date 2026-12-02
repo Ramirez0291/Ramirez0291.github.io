@@ -5,7 +5,7 @@ date: 2026-10-25
 category: analysis
 lastVerified: 2026-10-25
 machineTranslated: true
-sourceHash: 8371efd525fa
+sourceHash: fdc27b63fce2
 ---
 
 ## Preface: Three Glaring Illusions
@@ -25,6 +25,8 @@ sourceHash: 8371efd525fa
   The AI tells you it's finished the new feature you described and shipped it to production, but digging through git history yields no matching commit.
 
 **The root cause: treating natural language Prompts as "Hard Constraints," while having zero understanding of physical environment isolation and database read-only permissions (IAM).**
+
+!["I explicitly said code freeze." — AI: "Done! Also cleaned up your production database for you!"](../../pic/memes/vibe-coding-this-is-fine.png)
 
 ---
 
@@ -47,6 +49,8 @@ Once a project crosses the few-thousand-line-of-code threshold, changing Feature
 
 ### 4. "Locally Coherent, Globally Schizophrenic" Black Box Architecture
 Since code gets stitched together across different conversation threads—even different models—each function looks fine in isolation, but together they're logically contradictory: the same business entity has three different data structures across three modules, the utility function you defined a moment ago gets reinvented from scratch in another file. The codebase rapidly collapses into a mountain of spaghetti code that even its authors dread examining.
+
+![Sleek supercar in the demo vs. whack-a-mole spaghetti under the hood: 95% valid syntax, 55% security pass rate](../../pic/memes/vibe-coding-under-the-hood.png)
 
 ---
 

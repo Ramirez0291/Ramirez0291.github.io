@@ -5,7 +5,7 @@ date: 2026-10-26
 category: notes
 lastVerified: 2026-10-26
 machineTranslated: true
-sourceHash: 75f004d25ee6
+sourceHash: c2ad668c2d7f
 ---
 
 ## 1. Boosting Agent Research Performance with a Few Simple Skills
@@ -86,6 +86,8 @@ I ran an experiment. Initially, I just built a stage where several AIs would com
 Several experimental topics unexpectedly yielded decent conclusions, so I gave them a task—build a document platform to categorize documents and generate reports.
 
 After models from three different vendors burned through three weeks' worth of \$20 tier subscriptions (I'm not sure why they needed so long, but out of curiosity I didn't stop their spree), they handed me something that defended against every edge case imaginable, required perfect input to produce results, performed multiple hash checks on every piece of data, made users rely entirely on code instructions, needed the approval of Agents from three vendors each in three completely isolated sandboxes in safe mode every time content was added before a vote could determine whether to proceed, and was extraordinarily unfriendly to carbon-based lifeforms—a monstrosity of waste.
+
+![Three frontier models burning three weekly quotas across isolated sandboxes, voting on every single document edit](../../pic/memes/research-three-sandboxes.png)
 
 This document platform experienced a classic form of architectural bloat:
 

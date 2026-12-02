@@ -175,6 +175,10 @@ a.box:hover { border-color: var(--amber); text-decoration: none; }
 .prose .mermaid-figure svg { max-width: none !important; height: auto; }
 .prose .mermaid-figure pre { text-align: left; margin: 0; border: 0; }
 .prose img { max-width: 100%; height: auto; }
+.prose .prose-figure { margin: 1.8rem 0; padding: 0; text-align: center; }
+.prose .prose-figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 3px; }
+.prose .prose-figure figcaption { margin-top: 0.55rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
+.prose .prose-figure figcaption::before { content: '// '; color: var(--amber); }
 .prose table { border-collapse: collapse; display: block; overflow-x: auto; position: relative; font-size: 0.92rem; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; }
 /* On phones, keep columns readable and let the table scroll sideways instead of one character per line. */

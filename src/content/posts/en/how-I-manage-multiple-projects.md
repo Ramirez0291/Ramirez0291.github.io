@@ -5,7 +5,7 @@ date: 2026-11-06
 category: notes
 lastVerified: 2026-11-06
 machineTranslated: true
-sourceHash: c13f3de04c6d
+sourceHash: d0ae25cdd51b
 ---
 
 ## One Agent and a Strong Enough Harness—That's All You Need?
@@ -79,6 +79,8 @@ Artists are always lost in their own art. Product-building agents can't see the 
 Punk is the most important role in my workflow. Her job is to play devil's advocate. She reads the PRD only, never the code. She takes screenshots at desktop and mobile widths, looking at the product from the user's angle: Does the main task actually complete? Did we ship what the PRD promised? Is there weird stuff poking out? Does the flow feel natural? She gives at most five objections, each with screenshots, cost, and an alternative. She checks each one against a standard UX checklist: Is there confirmation on dangerous actions? Does state persist when you leave? Is the text readable? Does a refresh lose data? That kind of thing.
 
 She and Main are meant to clash. Main writes plans and reviews code—the better she does both, the less she can see her own blind spots. Punk starts cold with no context. All she knows is she's a "user" right now.
+
+![Punk entering cold with zero code context, judging only the running product: if nobody else cares about the UX, build a critic who does](../../pic/memes/manage-five-projects-punk.png)
 
 ### 5. A Turnstile, Not a "Don't Cheat" Sign
 

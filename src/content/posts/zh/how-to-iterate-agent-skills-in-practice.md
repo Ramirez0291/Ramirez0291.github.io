@@ -48,6 +48,8 @@ lastVerified: 2026-10-28
 
 以视频制作为例，十几种风格不该挤在 SKILL.md 里。怎么拆，看**流程是否相同**：
 
+![试图把十几种风格、五十条反例和三层嵌套引用全塞进同一个 SKILL.md 时的上下文现场](../../pic/memes/iterate-skills-bloat.png)
+
 ```mermaid
 flowchart TD
     A[十几种风格 / Many styles] --> B{作业流程相同吗？<br/>Same workflow?}

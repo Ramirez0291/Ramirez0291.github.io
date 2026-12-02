@@ -5,7 +5,7 @@ date: 2026-11-30
 category: notes
 lastVerified: 2026-11-30
 machineTranslated: true
-sourceHash: 1867e69cd716
+sourceHash: b98da845b14c
 ---
 
 
@@ -47,6 +47,8 @@ Then there's *Lock, Stock and Two Smoking Barrels*. The first half hour lays out
 In the feed, though, before the viewer has even learned the characters' names, their thumb has already swiped on to the next street bit.
 
 These three films seem extravagant today precisely because they dared to **waste the viewer's time**.
+
+![In today's feed, two hitmen rambling about French burgers in a car wouldn't survive the 0.5-second swipe test](../../pic/memes/short-drama-quentin-meme.png)
 
 Read Tuan Le's five-step method in reverse, and every step is quietly wearing down people's patience. Format theft always serves you the pre-packaged meal shell you've eaten a hundred times, just with a fresh layer of icing. It saves the brain the effort of adapting to unfamiliar structure. Over time, the moment anything needs real thought to digest, the first reaction is irritation. The *New York Times* sharing study cited in the piece also found that anger, surprise, and cheap humor get shared a lot, while low-energy emotions like sadness get shared much less.
 

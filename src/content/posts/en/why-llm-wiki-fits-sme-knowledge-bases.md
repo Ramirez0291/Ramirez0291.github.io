@@ -5,7 +5,7 @@ date: 2026-10-30
 category: notes
 lastVerified: 2026-10-30
 machineTranslated: true
-sourceHash: e83de01cd20e
+sourceHash: 3eabf5473c02
 ---
 
 In April 2026, Andrej Karpathy published a gist under two thousand words proposing that LLMs maintain a Markdown wiki. Six months later, there are dozens of open-source implementations on GitHub, and Meta has built a similar system internally. For small and mid-sized businesses, the significance of this approach isn't that it's "another new tool"—it's that it makes "company knowledge bases" actually maintainable for the first time.
@@ -136,6 +136,8 @@ A few approaches:
 - **Ask about concrete cases, not abstract rules.** "How did you handle that return last time?" gets better answers than "What are the return rules?"
 - **Store interview transcripts in raw/, then have the person review compiled pages before they're merged in.**
 - **Use lint to find gaps.** Concepts without pages or conclusions without sources become your next interview checklist.
+
+![Veteran employees holding decades of unwritten rules in their heads: stop asking them to write docs, have an Agent interview them on real cases](../../pic/memes/llm-wiki-veteran-interview.png)
 
 ## 7. Conclusion
 

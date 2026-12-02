@@ -5,7 +5,7 @@ date: 2026-11-03
 category: notes
 lastVerified: 2026-11-03
 machineTranslated: true
-sourceHash: bff1bc1129e3
+sourceHash: 14bfbfda43a4
 ---
 
 ## Two traps
@@ -65,6 +65,8 @@ Milestone 1 passed every automated test on the first loop. Then I opened the rep
 ## v0.3 → v0.4: moving the rules into `gw.py`
 
 Reviewing v0.3 made one thing plain: **a prompt is a request, and a habit trained in by heavy RL is a reflex.** Rules like "don't edit files outside the brief", "keep sections short" and "don't go looking for the held-out tests" mostly hold, until a task gets hard.
+
+![Prompt: "Keep it short, no defensive code." — Heavy RL reflex: outputs 66 Markdown files (24,000 words) and 11 redundant state flags](../../pic/memes/graph-workflow-rl-habit.png)
 
 There was a second cost. Having Main create worktrees, copy held-out tests and run merges by hand filled its context with mechanics. A separate model with a clean context caught the 11 flags that Main had waved through.
 

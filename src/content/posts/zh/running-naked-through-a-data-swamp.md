@@ -16,6 +16,8 @@ lastVerified: 2026-11-21
 
 这就是我说的“在数据沼泽中裸奔”。
 
+![十年没清理的共享网盘直连 RAG：AI 正以播音员般的自信，毫秒级检索三年前作废的商品参数](../../pic/memes/data-swamp-all-in-ai.png)
+
 熟悉吗？行业里类似的翻车正在批量发生。[RAND 的报告](https://www.rand.org/)估计超过 80% 的 AI 项目最终失败，头号死因是问题从一开始就定错了，紧随其后的就是没有像样的数据。[S&P Global 的统计](https://www.spglobal.com/market-intelligence/en/news-insights/research/2025/10/generative-ai-shows-rapid-growth-but-yields-mixed-results)显示，决定放弃大部分 AI 试点的企业比例，从 2024 年的 17% 一路飙到了 2025 年的 42%。在 [Gartner 的调查](https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk)里，63% 的组织要么没有、要么不确定自己有没有适合 AI 的数据管理能力，Gartner 据此预测，到 2026 年底，缺乏可用数据的 AI 项目有 60% 会被直接砍掉。
 
 日本这边的情况也差不多。[IPA《DX動向2025》](https://www.ipa.go.jp/digital/chousa/discussion-paper/tbl5kb0000006bvm-att/dx2025_activities_for_driving_growth.pdf)显示，日本大约八成企业在推数字化转型（DX），但敢说见到成果的只有六成；到了 100 人以下的中小企业，在推 DX 的只剩 46.8%，85.1% 的企业喊缺人（对了，他们只肯给数字化人才开法定最低工资）。
@@ -106,6 +108,8 @@ lastVerified: 2026-11-21
 系统没有可编程接口，Agent 就只能在对话框里打嘴炮。
 
 很多公司兴冲冲地搭了十几个内部助手 Bot，要求员工按固定模板把业务信息粘进去，再把生成结果粘回来。每一次人工跨窗口搬运，不仅吃掉了 AI 省下来的那点时间，偶尔还会夹带新的错行粘贴，最要命的是全程没有任何系统日志可查。这也是为什么 Bot 搭得越多，一线员工越想辞职。
+
+![没有 API 的“数字化转型”：AI 负责在聊天框里打嘴炮，碳基员工负责当人体剪贴板](../../pic/memes/data-swamp-human-api.png)
 
 ### 3. 影子 AI 与甩不掉的法律黑锅
 
