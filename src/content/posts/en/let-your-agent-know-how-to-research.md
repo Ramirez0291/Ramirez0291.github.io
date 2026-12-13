@@ -23,18 +23,18 @@ The paper added three targeted Skills to the Agent: Research Ideation, Experimen
 The paper also summarized three failure modes of Agents:
 
 1. **Novelty Miscalibration**: The Agent's judgment of what is "novel" is systematically misaligned with humans, often treating mature conventional techniques as innovation (the example in the paper is treating cosine learning rate scheduling as a breakthrough).
-2. **Resource Under-utilization**: GPUs frequently sit idle, experiments that could run in parallel are executed sequentially, or cause CPU/GPU resource contention.
+2. **Resource Under-utilization**: GPUs frequently sit idle, experiments that could run in parallel are executed sequentially, or CPU/GPU resource contention occurs.
 3. **Exploration Collapse**: As the run progresses, the Agent's strategy narrows, quickly locking into familiar local optimization patterns and repeatedly tuning parameters, but rarely seeking new breakthroughs from the domain itself.
 
-## 2. Why Might Breadth-First Search Improve Engineering Quality?
+## 2. Why Might Broad Exploratory Search Improve Engineering Quality?
 
 Bringing the above theory to everyday engineering, it manifests as: the Agent starts writing code directly without fully understanding the situation.
 
-I believe that by requiring the Agent to conduct breadth-first search before code tasks, improvements can be achieved.
+I believe requiring the Agent to conduct broad exploratory search before coding tasks can noticeably improve quality.
 
 1. **Reduce reinventing the wheel**
 
-   An Agent might spend hours implementing a set of task scheduling, retry, or state management mechanisms without knowing that mature components already solve most of the problem. Breadth-first search can help it identify existing solutions and redirect focus to differentiated requirements.
+   An Agent might spend hours implementing a set of task scheduling, retry, or state management mechanisms without knowing that mature components already solve most of the problem. Broad exploratory search helps it identify existing solutions and redirect focus to differentiated requirements.
 
 2. **Expand the candidate space for architectural decisions**
 
@@ -69,13 +69,13 @@ I define it as an Architecture Discovery Gate, with the following flow:
 
 Also: if your organization has its own codebase, search internally first, then externally.
 
-If you want to go one step further?
+Want to go one step further?
 
 Then let multiple SubAgents search for different answers.
 
 But I recommend adding one constraint here: multiple Agents cannot simply search the same keywords and then vote on which solution is better.
 
-Because this often results in highly redundant results.
+Because that usually produces highly redundant results.
 
 Assign each Agent independent search objectives, for example, corresponding to the three categories of sources in step 3 above: one searches standards and specifications, one searches the open source ecosystem, one specifically looks for counter-evidence.
 
@@ -85,14 +85,14 @@ I ran an experiment. Initially, I just built a stage where several AIs would com
 
 Several experimental topics unexpectedly yielded decent conclusions, so I gave them a task—build a document platform to categorize documents and generate reports.
 
-After models from three different vendors burned through three weeks' worth of \$20 tier subscriptions (I'm not sure why they needed so long, but out of curiosity I didn't stop their spree), they handed me something that defended against every edge case imaginable, required perfect input to produce results, performed multiple hash checks on every piece of data, made users rely entirely on code instructions, needed the approval of Agents from three vendors each in three completely isolated sandboxes in safe mode every time content was added before a vote could determine whether to proceed, and was extraordinarily unfriendly to carbon-based lifeforms—a monstrosity of waste.
+After frontier models from three different vendors burned through the weekly quotas of three \$20-tier subscriptions (I have no idea why they took that long, but out of curiosity I didn't stop their party), they handed me a monstrosity extraordinarily hostile to carbon-based lifeforms: it guarded against every conceivable edge case, refused to produce output without perfect input, ran multiple hash checks on every piece of data, forced users to operate everything via code commands, and required Agents from all three vendors—each locked in its own isolated sandbox running in safe mode—to weigh in and vote every single time content was added.
 
 ![Three frontier models burning three weekly quotas across isolated sandboxes, voting on every single document edit](../../pic/memes/research-three-sandboxes.png)
 
 This document platform experienced a classic form of architectural bloat:
 
 - One Agent raised a data integrity risk, so hash validation was added.
-- Another Agent raised a single point of failure risk, so multi-Agent approval was added.
+- Another Agent raised a single-point decision risk, so multi-Agent approval was added.
 - The third Agent raised a security risk in the approval process, so isolation mechanisms were added.
 - In the end, every part of the system had solid technical justification, but no one was responsible for answering: the user just wanted to organize documents nicely, so why go through so many gates?
 
@@ -110,8 +110,8 @@ When writing this article, my own Vibe Coding workflow is roughly as follows:
 
 0. **Product intent and boundaries**: What do I need to accomplish? What things must stay simple? What things do I leave alone for now?
 1. **Investigation**: Main Agent determines project stage, existing tech stack and delivery scope, while dispatching a Research SubAgent to search for existing solutions, maintenance status, and engineering experience.
-2. **Technical solution comparison and architectural decision**: I and the Main Agent are responsible for deciding, prioritizing product goals, and controlling dependencies and complexity.
-3. **The skepticism phase**: A Skeptic SubAgent is responsible for raising bounded objections.
-4. **Delivery judgment**: Check whether the operational chain can work, judge whether it can be delivered.
+2. **Technical solution comparison and architectural decision**: The Main Agent and I make the calls, prioritizing product goals while keeping dependencies and complexity under control.
+3. **Cross-examination**: A Skeptic SubAgent raises bounded objections.
+4. **Delivery judgment**: Check whether the end-to-end operational flow actually holds up, and decide whether it's ready to ship.
 
 So, before letting your Agent write the first line of code, teach it to search first.

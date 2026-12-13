@@ -49,7 +49,7 @@ export const TRAP_GROUPS = [
       { id: 'd3', link: 'x1', tag: 'Master Data Chaos' },
       { id: 'd4', link: 'x3', tag: 'Paving the Cow Path' },
       { id: 'd5', link: 'x2', tag: 'Agent-Hostile APIs' },
-      { id: 'd6', link: 'x4', tag: 'Shadow IT Sprawl' },
+      { id: 'd6', link: 'x4', tag: 'Low-Code Jungle' },
       { id: 'd7', link: 'x4', tag: 'Report Factory' },
     ],
   },

@@ -17,8 +17,8 @@ export const TOOLS: {
     name: { zh: 'Graph Workflow', en: 'Graph Workflow', ja: 'Graph Workflow' },
     desc: {
       zh: '让 Agent 分工，把验收交给规则。探索多 Agent 开发工作流与交互流程图。',
-      en: 'Separate agent roles. Enforce acceptance with code. Explore the interactive workflow.',
-      ja: 'Agent の役割を分け、コードで検証する。対話型フロー図で開発の仕組みを読む。',
+      en: 'Separate agent roles and leave acceptance to rules. Explore the multi-agent development workflow and interactive flowchart.',
+      ja: 'Agent の役割を分け、受け入れをルールに委ねる。マルチ Agent の開発ワークフローと対話型フロー図を見る。',
     },
   },
   {

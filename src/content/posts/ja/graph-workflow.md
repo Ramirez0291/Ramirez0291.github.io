@@ -1,6 +1,6 @@
 ---
-title: "Prompt ルールがモデル習慣に負ける理由"
-description: "AI Coding Agent のための決定論的グラフワークフロー構築"
+title: "なぜ Prompt ルールはモデルの癖に負けるのか"
+description: "AI コーディング Agent のための決定論的グラフワークフローの構築"
 date: 2026-11-03
 category: notes
 lastVerified: 2026-11-03
@@ -8,69 +8,69 @@ machineTranslated: true
 sourceHash: 14bfbfda43a4
 ---
 
-## Two traps
+## 2 つの罠
 
-I run several projects at once with coding agents, and two things kept going wrong. I no longer had time to read the long reports the agents wrote. And after a few rounds of context compaction, the main agent lost sight of the project as a whole and spent its effort on small tweaks and defensive code.
+コーディング Agent を使って複数のプロジェクトを並行して進めていると、2 つの問題が繰り返し起きた。1 つ目は、Agent が書き出す長大なレポートを読む時間がなくなってきたこと。2 つ目は、コンテキスト圧縮を数回繰り返すと、メインの Agent がプロジェクト全体を見失い、細かい手直しや防御的コードばかりに労力を使うようになることだ。
 
-If you have built anything multi-week with frontier coding agents (Claude Code, Codex, Cursor), you have probably hit both of the usual fixes, and seen each fail in its own way:
+最先端のコーディング Agent（Claude Code、Codex、Cursor）で数週間規模の開発をしたことがあるなら、定番の対処法を 2 つとも試し、それぞれ別の形で失敗するのを目の当たりにしているはずだ。
 
-1. **The single-agent trap.** One agent is fast and usually right. It also settles every ambiguous product question on its own without telling you, writes tests that mirror its own implementation, piles on defensive scaffolding (catch-alls, redundant state flags, repeated resets), and never looks at the UI it shipped.
-2. **The ceremony trap.** The common alternative is a simulated company: analyst, PM, architect, scrum master, developer and QA, each a chatting persona. Every hand-off loses information, the context windows swell, and the agents write long Markdown to each other instead of code. I tried loop- and graph-shaped versions of this, and the more layers my intent passed through, the less of it survived, the same way orders get lost in a tall management hierarchy.
+1. **単一 Agent の罠。** 1 体の Agent は速く、たいていは正しく動く。だが同時に、曖昧なプロダクト仕様を人間に告げず独断で決め、自分の実装をなぞっただけのテストを書き、防御的な足場（何でも拾う catch-all、冗長な状態フラグ、多重リセット）を積み上げ、出荷した UI を一度も自分の目で確認しない。
+2. **形式主義の罠。** よくある代替案は「疑似会社」だ。アナリスト、PM、アーキテクト、スクラムマスター、開発者、QA をそれぞれチャットするペルソナとして並べる。だが引き継ぎのたびに情報が落ち、コンテキストウィンドウが膨れ上がり、Agent 同士がコードではなく長文の Markdown を送り合う羽目になる。私もループ型やグラフ型でこれを試したが、階層の深い管理組織で指示が伝言ゲームの末に失われるのと同じで、私の意図が通過する層が増えるほど原型は残らなかった。
 
-`graph-workflow` (`gw`) is what I built instead. Over the past month I took it from v0 to v0.5, putting it on real work, measuring it and rebuilding it after each round. It is open source under the MIT License. Here is what each version taught me.
-
----
-
-## v0.1 → v0.2: one brain, tests first, an objector with eyes
-
-v0.1 drew on three papers: MAST's taxonomy of 14 multi-agent failure modes (arXiv 2503.13657); AgentCoder (arXiv 2312.13010), which separates writing tests from writing code; and SpecBench (arXiv 2605.21384), where a model that could see the tests produced a 2,900-line "compiler" that was mostly a lookup table of the test inputs.
-
-### Principle 1: PM, architect and reviewer in one brain (`Main`)
-
-The most expensive hand-off in software is between product and architecture, and putting the two in separate LLM sessions invites drift. So **PM, architect, orchestrator and code reviewer are one role, `Main`**, running on the strongest model. Subagents exist only where a separate perspective or a separate workspace earns its cost:
-
-- **`gw-tester`** sees only the task brief and writes tests before any code exists.
-- **`gw-coder`** works in its own Git worktree (`<repo>.gw/N`) with the brief, the files it may change, and the visible tests.
-- **`gw-punk`**, the designated objector, sees only the PRD and screenshots of the running product, never the source.
-- **The human**, called the CEO in the workflow (that's me), steps in at **Gate 1** (the plan) and **Gate 3** (a three-minute try of each milestone). The per-task loop, **Gate 2**, runs without me.
-
-### Principle 2: hand-offs are files, not chat
-
-Subagents never talk to each other. Every hand-off is a file in `docs/workflow/`: `brief-N.md`, `test-plan-N.md`, `handoff-N.md`, `objections-M.md`, `gate-M.md`.
-
-v0.2 split the Tester's output into **visible tests**, which the Coder gets, and **held-out tests**, kept outside the repo for acceptance. It also let Punk take and read screenshots. Its first real job was Milestone 1 of a native desktop pet app (Tauri, Rust, TypeScript), run on Codex.
+そこで代わりに作ったのが `graph-workflow`（`gw`）だ。ここ 1 カ月で v0 から v0.5 まで実戦投入し、計測し、ラウンドごとに作り直してきた。MIT ライセンスのオープンソースとして公開している。以下は、各バージョンから得た学びの記録だ。
 
 ---
 
-## v0.2 → v0.3: the desktop pet post-mortem
+## v0.1 → v0.2：単一の頭脳、テスト先行、目を持つ異議申し立て役
 
-Milestone 1 passed every automated test on the first loop. Then I opened the repository:
+v0.1 は 3 本の論文を下敷きにしている。マルチ Agent の 14 の失敗モードを分類した MAST（arXiv 2503.13657）、テスト作成とコード実装を分離する AgentCoder（arXiv 2312.13010）、そしてテスト内容を見られるモデルが、テスト入力のルックアップテーブル同然の 2,900 行の「コンパイラ」を出力した SpecBench（arXiv 2605.21384）だ。
 
-1. **Paperwork.** Five tasks had produced **66 workflow files, about 24,000 words**. I stopped reading after the first one. If a gate's material can't be read in three minutes, the gate becomes a rubber stamp.
-2. **Micromanaging briefs.** Briefs ran 8–9 KB and dictated about 85% of the internal interface decisions. The Coder had little left to decide.
-3. **No tests where the bugs were.** No test reached the native window and orchestration layer, which is where the defensive code had piled up. No held-out test ever failed.
-4. **Smuggled defenses.** The prompt said not to, and the code still carried about 200 lines of them: **11 state flags, two version counters and triple resets**. None of it broke a test, so Main's review let it through.
-5. **Quiet changes.** A reminder feature had moved behind an "Advanced" submenu, and nobody told me.
-6. **Homemade version control.** Git wasn't set up, so the agent invented its own snapshot scheme. The working copy grew to **5.2 GB**, dependencies and build output included.
+### 原則 1：PM・アーキテクト・レビュアーを 1 つの頭脳（`Main`）に集約する
 
-### What v0.3 changed
+ソフトウェア開発で最もコストが高い引き継ぎは、プロダクトとアーキテクチャの間にある。この 2 つを別々の LLM セッションに分けると、たちまち認識のズレが生じる。そこで **PM・アーキテクト・オーケストレーター・コードレビュアーを 1 つの役割 `Main` にまとめ**、最強モデルで動かす。サブエージェントを置くのは、別の視点や独立した作業領域がコストに見合う場面だけだ。
 
-- **Page budgets and a fixed file layout.** The brief, test plan, Punk report and gate packet get one page each (about 500 words). No other files.
-- **A one-page gate packet** that must list **every feature removed, hidden or moved**.
-- **A named risk layer.** Each brief names the layer most likely to break, and at least one test, or a written manual check, has to reach it.
-- **`## Defenses added`.** The Coder lists every guard, flag, retry or fallback it added and the failure each one prevents. Defensive code in the diff that isn't on the list fails review.
+- **`gw-tester`** はタスクブリーフのみを見て、コードが存在する前にテストを書く。
+- **`gw-coder`** は専用の Git worktree（`<repo>.gw/N`）の中で、ブリーフ、変更許可ファイル一覧、可視テストだけを使って実装する。
+- **`gw-punk`** は専任の異議申し立て役で、見るのは PRD と動作中プロダクトのスクリーンショットだけ。ソースコードは一切見せない。
+- **人間**はワークフロー上 CEO と呼ばれ（つまり私自身）、**Gate 1**（計画承認）と **Gate 3**（各マイルストーンの 3 分間試用）にだけ介入する。タスク単位のループである **Gate 2** は私なしで回る。
+
+### 原則 2：引き継ぎはチャットではなくファイルで行う
+
+サブエージェント同士は一切会話しない。すべての引き継ぎは `docs/workflow/` 配下のファイル（`brief-N.md`、`test-plan-N.md`、`handoff-N.md`、`objections-M.md`、`gate-M.md`）として残す。
+
+v0.2 では Tester の出力を、Coder に渡す**可視テスト**と、受け入れ検証用にリポジトリ外へ隔離する**隠しテスト**に分離した。また、Punk がスクリーンショットを撮影して読めるようにした。最初の実戦案件は、Codex で動かしたネイティブデスクトップペットアプリ（Tauri、Rust、TypeScript）のマイルストーン 1 だった。
 
 ---
 
-## v0.3 → v0.4: moving the rules into `gw.py`
+## v0.2 → v0.3：デスクトップペット開発のポストモーテム
 
-Reviewing v0.3 made one thing plain: **a prompt is a request, and a habit trained in by heavy RL is a reflex.** Rules like "don't edit files outside the brief", "keep sections short" and "don't go looking for the held-out tests" mostly hold, until a task gets hard.
+マイルストーン 1 は、1 周目で自動テストをすべて通過した。だがリポジトリを開いて愕然とした。
 
-![Prompt: "Keep it short, no defensive code." — Heavy RL reflex: outputs 66 Markdown files (24,000 words) and 11 redundant state flags](../../pic/memes/graph-workflow-rl-habit.png)
+1. **書類の山。** わずか 5 タスクで **66 個のワークフローファイル、約 24,000 語**が生成されていた。私は 1 つ目を読んだところで諦めた。3 分で読み切れないゲート資料は、単なるハンコ押しに成り下がる。
+2. **マイクロマネジメント化したブリーフ。** ブリーフは 1 件 8〜9 KB に膨れ上がり、内部インターフェース設計の約 85% を細かく指示していた。Coder が自分で判断できる余地はほとんど残っていなかった。
+3. **バグの温床にテストがない。** 防御的コードが山積みになっていたネイティブウィンドウ制御とオーケストレーション層に、テストが 1 本も届いていなかった。隠しテストも一度も落ちなかった。
+4. **密輸された防御的コード。** Prompt で禁止したにもかかわらず、コードには約 200 行の防御的コードが紛れ込んでいた。**11 個の状態フラグ、2 つのバージョンカウンタ、三重リセット**だ。テストは 1 つも落ちなかったので、Main のレビューを素通りした。
+5. **無断の仕様変更。** リマインダー機能が「詳細設定」サブメニューの奥に移されていたのに、誰も私に知らせなかった。
+6. **お手製バージョン管理。** Git が初期化されていなかったため、Agent が独自のスナップショット方式を発明した。依存パッケージとビルド成果物を含め、作業コピーは **5.2 GB** に膨張した。
 
-There was a second cost. Having Main create worktrees, copy held-out tests and run merges by hand filled its context with mechanics. A separate model with a clean context caught the 11 flags that Main had waved through.
+### v0.3 での変更点
 
-v0.4 moves every mechanical rule out of the prompt and into **`scripts/gw.py`**, a single Python file that uses only the standard library. Each task moves through these states:
+- **ページ上限と固定ファイル構成。** ブリーフ、テスト計画、Punk レポート、ゲート資料は各 1 ページ（約 500 語）まで。それ以外のファイルは作らせない。
+- **1 ページのゲート資料**に、**削除・非表示化・移動したすべての機能**の明記を義務づけた。
+- **リスク層の明示。** 各ブリーフで最も壊れやすい層を名指しし、少なくとも 1 本のテスト、または書面化された手動チェックがそこに届くことを必須とした。
+- **`## Defenses added` セクション。** Coder には、追加したガード、フラグ、リトライ、フォールバックのすべてと、それぞれが防ぐ障害を列挙させる。diff にあってリストにない防御的コードはレビュー不合格となる。
+
+---
+
+## v0.3 → v0.4：ルールを `gw.py` に移す
+
+v0.3 を振り返って、ある事実がはっきりした。**Prompt は「お願い」にすぎず、重い強化学習（RL）で叩き込まれた癖は「反射」だ。**「ブリーフ外のファイルを編集するな」「セクションを短く保て」「隠しテストを探しに行くな」といったルールは、タスクが難しくなるまではだいたい守られる。だが難しくなった瞬間に崩れる。
+
+![Prompt：「短く保て、防御的コードは書くな」——重い RL の反射：66 個の Markdown ファイル（24,000 語）と 11 個の冗長な状態フラグを出力](../../pic/memes/graph-workflow-rl-habit.png)
+
+もう 1 つのコストもあった。Main に手作業で worktree を作らせ、隠しテストをコピーさせ、マージを実行させていると、コンテキストが機械的な手続きで埋め尽くされる。実際、Main が素通りさせた 11 個のフラグを見抜いたのは、まっさらなコンテキストを持った別のモデルだった。
+
+そこで v0.4 では、機械的に判定できるルールをすべて Prompt から追い出し、標準ライブラリだけで動く単一の Python ファイル **`scripts/gw.py`** へ移した。各タスクは次の状態遷移をたどる。
 
 ```text
 [briefed] -> gw planned -> [planned] -> gw seal   -> [sealed]   -> gw open    -> [coding]
@@ -78,79 +78,79 @@ v0.4 moves every mechanical rule out of the prompt and into **`scripts/gw.py`**,
 [passed]  -> gw merge   -> [merged]  -> gw close  -> [done]
 ```
 
-A command run out of order is refused, and the error names the command to run next.
+順序を守らずにコマンドを叩けば拒否され、次に実行すべきコマンドがエラーに表示される。
 
-### Three mechanisms in v0.4
+### v0.4 の 3 つの仕組み
 
-1. **Single-use held-out sets (`gw seal`, `gw burn`).** Held-out tests are sealed in `~/.gw-vault/`, outside the repository, and copied into the worktree only for the run. When a set fails, Main's feedback to the Coder leaks part of it, so `gw burn N` turns the spent set into visible tests and the Tester writes a fresh one. The vault won't stop a Coder that goes looking for it; single use makes looking pointless.
-2. **Orchestration as a headless state machine.** UI, window lifecycles and timers get split in two:
-   - **Pure core:** `step(state, event) -> (state, effects)`. Plain data in and out, and time arrives as an event (`Tick(now)`). The Tester feeds it reordered, duplicated and interleaved event sequences, and the tests run in milliseconds.
-   - **Thin shell:** turns OS or DOM facts into events and carries out effects one to one. `gw check` scans shell files and fails the task if any of them imports the state type. The shell has no unit tests; Punk and I test it by using it.
-3. **A document linter (`gw docs`).** Every file in `docs/workflow/` is either a **record** (tables only, no prose) or a **thinking** file (at most three sentences per heading, bullets of 40 words or fewer). `gw docs` counts and rejects anything over.
+1. **使い捨ての隠しテストセット（`gw seal`、`gw burn`）。** 隠しテストはリポジトリ外の `~/.gw-vault/` に封印し、実行時だけ worktree にコピーする。テストが落ちれば Main から Coder へのフィードバックを通じて内容の一部が漏れるため、`gw burn N` で使い終わったセットを可視テストへ格下げ（破棄）し、Tester に新しいセットを書かせる。保管庫自体は探しに行く Coder を物理的に止められないが、使い捨てにすれば探す意味そのものがなくなる。
+2. **ヘッドレスな状態機械としてのオーケストレーション。** UI、ウィンドウライフサイクル、タイマーを 2 層に分割する。
+   - **純粋なコア：** `step(state, event) -> (state, effects)`。入出力は純粋なデータだけで、時間もイベント（`Tick(now)`）として渡す。Tester は順序入れ替え・重複・割り込みを含むイベント列を流し込め、テストはミリ秒単位で完了する。
+   - **薄いシェル：** OS や DOM の事実をイベントへ変換し、エフェクトを 1 対 1 で実行するだけ。`gw check` はシェル側ファイルを走査し、状態型をインポートしているファイルが 1 つでもあればタスクを不合格にする。シェルにユニットテストは書かず、Punk と私が実際に触って検証する。
+3. **ドキュメントリンター（`gw docs`）。** `docs/workflow/` 配下のすべてのファイルを、**レコード**（表のみ、散文禁止）または**思考ファイル**（見出しあたり最大 3 文、箇条書きは 40 語以内）のいずれかに限定する。`gw docs` が文字数・文数をカウントし、超過すれば容赦なく弾く。
 
 ---
 
-## v0.4 → v0.5: the *Flow Timer* benchmark
+## v0.4 → v0.5：*Flow Timer* ベンチマーク
 
-With v0.4 in place I ran a four-way comparison on *Flow Timer*, a focus timer with idle detection. The spec contained **four planted ambiguities**: idle starting with under two minutes left, idle interleaved with a manual pause, rapid clicks, and a return inside the grace window (including the countdown crossing zero during it).
+v0.4 が整ったところで、アイドル検知付きの集中タイマー *Flow Timer* を題材に 4 通りの比較実験を行った。仕様書には意図的に **4 つの曖昧さ**を仕込んでおいた。残り 2 分未満でアイドル状態に入った場合、アイドルと手動一時停止が交錯した場合、ボタン連打、そして猶予時間内の復帰（その間にカウントダウンが 0 をまたぐケースを含む）だ。
 
-1. `graph-workflow` v0.4 on **Claude Code**
-2. `graph-workflow` v0.4 on **Codex**
-3. a **single agent** on Claude Code, no workflow
-4. a **single agent** on Codex, no workflow
+1. **Claude Code** 上の `graph-workflow` v0.4
+2. **Codex** 上の `graph-workflow` v0.4
+3. Claude Code 上の**単一 Agent**（ワークフローなし）
+4. Codex 上の**単一 Agent**（ワークフローなし）
 
-### The numbers
+### 実測データ
 
-| | v0.4, Claude Code | v0.4, Codex | Single, Claude Code | Single, Codex |
+| 指標 | v0.4（Claude Code） | v0.4（Codex） | 単一（Claude Code） | 単一（Codex） |
 | :--- | :--- | :--- | :--- | :--- |
-| Finished | yes | under half | yes | yes |
-| Active build time | ≈ 101 min | — | ≈ 10 min | 15 min |
-| Orchestrator tokens | 410k peak, 40.7M cache reads | 48.1M total, 12.9M of it in 145 approval reviews | 161k peak, 4.5M cache reads | 1.1M cache reads |
-| Planted cases put to the human | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
-| Planted cases pinned by tests | 4 / 4 | — | 2 / 4 | 2 / 4 |
-| Six common UX faults shipped | 0 of 4 checked (2 unchecked) | — | 6 / 6 | 6 / 6 |
-| Tests : product code (lines) | ≈ 5 : 1 (192 unit + 17 e2e) | — | 0.8 : 1 | 0.9 : 1 |
+| 完了可否 | 完了 | 半分未満 | 完了 | 完了 |
+| 実働ビルド時間 | ≈ 101 分 | — | ≈ 10 分 | 15 分 |
+| オーケストレーター Token | ピーク 410k、キャッシュ読込 40.7M | 合計 48.1M（うち 12.9M は 145 回の承認レビュー） | ピーク 161k、キャッシュ読込 4.5M | キャッシュ読込 1.1M |
+| 仕込んだ曖昧さのうち人間へ質問した件数 | 0 / 4 | 0 / 4 | 0 / 4 | 0 / 4 |
+| 仕込んだ曖昧さのうちテストで固定した件数 | 4 / 4 | — | 2 / 4 | 2 / 4 |
+| 定番 UX 欠陥 6 項目の混入数 | 確認済み 4 件中 0 件（2 件未確認） | — | 6 / 6 | 6 / 6 |
+| テスト：プロダクトコード比（行数） | ≈ 5 : 1（ユニット 192 + E2E 17） | — | 0.8 : 1 | 0.9 : 1 |
 
-**The workflow did not produce a more correct timer.** All three finished builds behave the same on the four planted cases. Ten times the build time bought evidence and safety: a test pinning every planted case, a confirmation before skipping a session, a warning before leaving the page, state in the tab title, and browser tests.
+**ワークフローを使ったからといって、タイマー自体の正しさが上がったわけではない。** 完了した 3 つのビルドは、仕込んだ 4 つのケースすべてで同じ挙動を示した。10 倍のビルド時間で買ったのは「証拠と安全性」だった。すなわち、4 ケースすべてを固定するテスト、セッションスキップ前の確認、ページ離脱前の警告、タブタイトルへの状態表示、そしてブラウザテストだ。
 
-Four findings shaped v0.5.
+この実験から得た 4 つの発見が、v0.5 を形作った。
 
-#### 1. Ambiguous cases get decided silently, workflow or not
+#### 1. ワークフローの有無にかかわらず、曖昧なケースは黙って決められる
 
-None of the four builds asked about any planted case. The workflow did ask me four questions up front, but none of them was about the planted cases. The single agents matched the workflow on those four, and each made one more call it never mentioned. Single Codex counts a return inside the grace window as an interruption. Single Claude starts the two-minute away timer from the last input instead of from the tab switch. Either choice is reasonable, and I wasn't told about either.
+4 つのビルドのどれも、仕込んだケースについて私に質問しなかった。ワークフロー側は最初に 4 つ質問してきたが、どれも仕込んだケースとは無関係だった。単一 Agent は 4 ケースすべてでワークフロー版と同じ選択をしたうえ、それぞれ別の判断を黙って下していた。単一 Codex は猶予期間内の復帰を「中断」とカウントし、単一 Claude は 2 分間の離席タイマーをタブ切り替え時点ではなく最後の入力時点から起算していた。どちらも合理的な選択ではあるが、私はどちらについても知らされていなかった。
 
-**v0.5: a Gate 1 edge-case sweep.** The PRD gets an eight-column `## Edge cases` table. Main checks every requirement against seven categories (`threshold`, `interleave`, `repeat`, `time-cross`, `counting`, `environment`, `failure`) and writes a row, with options and a recommendation, for each case that can be read two ways. A category with nothing in dispute gets a single `- No dispute:` line, so the table doesn't balloon to requirements × categories. The CEO fills in the `Decision` column. **`gw gate 1` refuses until every category is covered and every row has a CEO decision, and `gw brief` refuses to run before Gate 1.** Each brief copies its rows verbatim, and every row must be named by a test.
+**v0.5：Gate 1 でのエッジケース総点検。** PRD に 8 列の `## Edge cases` テーブルを追加した。Main はすべての要件を 7 つの観点（`threshold`、`interleave`、`repeat`、`time-cross`、`counting`、`environment`、`failure`）に照らし合わせ、2 通りに解釈できるケースごとに選択肢と推奨案を行として書き出す。争点のないカテゴリは `- No dispute:` の 1 行で済ませ、表が「要件数 × カテゴリ数」に爆発するのを防ぐ。CEO が `Decision` 列を埋める。**全カテゴリが網羅され、すべての行に CEO の判断が入るまで `gw gate 1` は通らず、`gw brief` も Gate 1 通過前は実行を拒否する。** 各ブリーフは該当行をそのまま転記し、すべての行をテストで名指しして検証する。
 
-#### 2. A builder doesn't see its own product
+#### 2. 作り手には自分のプロダクトが見えない
 
-Both single-agent builds shipped all six of a set of common UX faults: skip with no confirmation, no state in the tab title, text contrast below WCAG AA, focus not moved to a banner when it appears, touch targets under 44 px, and nothing to stop a reload from losing the session. The single Codex agent took four screenshots and fixed a phone layout on its own, and still missed contrast and focus. Having eyes wasn't enough. It needed a reviewer whose only job is to object.
+単一 Agent の 2 ビルドは、よくある UX 欠陥 6 項目をすべてそのまま出荷した。確認なしでのスキップ、タブタイトルへの状態未表示、WCAG AA 基準未満のテキストコントラスト、バナー表示時にフォーカスが移らない問題、44 px 未満のタップ領域、そしてリロードでセッションが消えるのを防ぐ仕組みの欠如だ。単一 Codex は自分でスクリーンショットを 4 枚撮ってスマホレイアウトまで直したのに、コントラストとフォーカスは見落とした。目を持つだけでは足りない。異議を唱えることだけを仕事とするレビュアーが必要なのだ。
 
-**v0.5:** those six are now Punk's `Always check` table, and its report has to say which ones it checked.
+**v0.5：** 上記 6 項目を Punk の `Always check` テーブルに組み込み、レポートにはどれを確認したかを明記させるようにした。
 
-#### 3. Too much verification
+#### 3. 検証のやりすぎ
 
-On Claude Code, verification took **47% of the 139-minute wall time** (Tester 36 min, Punk 29 min), while the Coder took **6%** (8 min). Another 27% went to waiting for me at gates; take that out and you get the ≈ 101 active minutes in the table. The Tester wrote 192 unit tests against a cap of 171 that existed only in the prompt, about five lines of test code per line of product code. And 25 of those tests (13%) opened files under `src/` and searched the source for strings instead of checking behavior.
+Claude Code では、所要時間 139 分の **47%** を検証が占め（Tester 36 分、Punk 29 分）、Coder はわずか **6%**（8 分）だった。別の 27% はゲートで私を待つ時間であり、それを差し引いたのが表の約 101 分という実働時間だ。Tester は Prompt 上にしか存在しない上限 171 件に対して 192 件ものユニットテストを書き、テストコードがプロダクトコードの約 5 倍の行数に膨らんだ。さらにそのうち 25 件（13%）は、振る舞いを検証する代わりに `src/` 配下のファイルを開いて文字列検索をしていただけだった。
 
-**v0.5:** `gw planned N` counts test cases with a regex, allows at most **one visible and two held-out tests** per acceptance criterion or edge-case row, and rejects any test that reads product source files as text.
+**v0.5：** `gw planned N` が正規表現でテスト件数を数え、受け入れ基準またはエッジケース 1 行あたり**可視テスト 1 件・隠しテスト 2 件まで**に制限し、プロダクトのソースファイルをテキストとして読み込むテストを拒否する。
 
-#### 4. The coordination tax
+#### 4. 調整コストという税金
 
-Main read 40.7M cached tokens because a long-running orchestrator session pays for its whole context on every turn. Main's context grew from 79k to 410k tokens, and 26% of its requests were procedural overhead. On Codex the cost took a different form: an approval reviewer ran 145 reviews worth 12.9M tokens, and the agent stopped to ask me after every task.
+Main が 40.7M ものキャッシュ Token を読み込んだのは、長期稼働するオーケストレーターセッションが毎ターン自分のコンテキスト全体のコストを払い続けるからだ。Main のコンテキストは 79k から 410k Token まで膨張し、リクエストの 26% が手続き上のオーバーヘッドだった。Codex では別の形でコストが噴き出した。承認レビュアーが 145 回のレビューで 12.9M Token を消費し、タスクが終わるたびに止まって私に確認を求めてきたのだ。
 
-**v0.5, as a prototype: `gw drive`.** Instead of Main driving the script, **the script drives Main**. Each step of a task (brief → tests → spec check → code → review → loop notes) runs as a **fresh `claude -p --output-format json` session with no prior conversation**. It gets only that step's file paths, and `gw`'s gates sit between steps. Main becomes a judge whose output ends with `VERDICT: done | pass | fail | rerun-tester | stop`. `gw finish N` chains review pass → held-out run → merge → close into one call that stops at the first failure.
+**v0.5 の試作機能：`gw drive`。** Main がスクリプトを動かすのではなく、**スクリプトが Main を動かす**。タスクの各ステップ（brief → tests → spec check → code → review → loop notes）を、**過去の会話を持たないまっさらな `claude -p --output-format json` セッション**として起動する。渡すのはそのステップに必要なファイルパスだけで、ステップ間には `gw` のゲートが挟まる。Main は `VERDICT: done | pass | fail | rerun-tester | stop` で出力を締めくくる判定役になる。さらに `gw finish N` により、レビュー合格 → 隠しテスト実行 → マージ → クローズを 1 回の呼び出しに連結し、最初の失敗で停止するようにした。
 
-So far `gw drive` has only run end to end against a fake CLI. Whether it lowers the tax is the next experiment.
+今のところ `gw drive` のエンドツーエンド実行はフェイク CLI に対してしか試していない。本当に調整コストを下げられるかが次の実験課題だ。
 
-The same run turned up a smaller fix. On Windows, `git worktree remove --force` followed a junction for `node_modules` and emptied the main checkout's copy. `gw close` now removes links before deleting a worktree, and can be rerun after a partial failure.
+同じ検証の中で小さな修正も 1 つ見つかった。Windows 環境では、`git worktree remove --force` が `node_modules` のジャンクションを辿ってメインチェックアウト側の中身まで空にしてしまった。現在の `gw close` は worktree 削除前にリンクを外すようになっており、途中で失敗しても再実行できる。
 
 ---
 
-## What to take from it
+## ここから持ち帰るべき教訓
 
-- **For a small project, skip most of it.** On Flow Timer a single agent was about ten times cheaper and just as correct. Take the Gate 1 edge-case sweep and a Punk pass; between them they cover the two gaps the single agents had.
-- **For a build with several milestones,** the parts that keep paying off are the held-out sets, the defense audit, the headless state machine for glue code, and moving every rule a script can check into the script.
-- **v0.5 hasn't run on a real project yet.** Its changes answer the benchmark; the next test is a large project.
+- **小規模プロジェクトでは大半を省くべきだ。** Flow Timer では単一 Agent のほうが約 10 倍安く、しかも同様に正確だった。Gate 1 のエッジケース総点検と Punk による確認パスだけ取り入れれば、単一 Agent が抱える 2 つの穴はふさげる。
+- **複数マイルストーンにまたがる開発では、** 隠しテストセット、防御的コードの監査、グルーコードに対するヘッドレス状態機械、そしてスクリプトで検証可能なルールをすべてスクリプトへ移すことが継続的に効いてくる。
+- **v0.5 はまだ実プロジェクトで動かしていない。** 今回の変更はベンチマークへの回答であり、次のテストは大規模プロジェクトになる。
 
-`graph-workflow` v0.5 is MIT-licensed, needs only the Python 3.8+ standard library, and installs into your personal skills folder (`~/.claude/skills/graph-workflow`). I'd welcome benchmarks, failure reports and PRs, especially ones that show where it doesn't help.
+`graph-workflow` v0.5 は MIT ライセンスで、Python 3.8 以上の標準ライブラリのみに依存し、個人のスキルフォルダ（`~/.claude/skills/graph-workflow`）にインストールできる。ベンチマーク結果、失敗報告、PR は大歓迎だ。特に「どういう場面では役に立たないか」を示す報告を待っている。
 
 👉 **GitHub:** https://github.com/Ramirez0291/graph-workflow

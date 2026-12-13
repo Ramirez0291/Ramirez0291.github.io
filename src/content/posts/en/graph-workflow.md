@@ -4,7 +4,6 @@ description: "Building a Deterministic Graph Workflow for AI Coding Agents."
 date: 2026-11-03
 category: notes
 lastVerified: 2026-11-03
-machineTranslated: true
 sourceHash: 14bfbfda43a4
 ---
 

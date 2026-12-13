@@ -15,7 +15,7 @@ export type Category = (typeof CATEGORIES)[number];
 export const SECTIONS = [...CATEGORIES, 'lab', 'odd', 'about'] as const;
 
 export const SERIES: Record<string, Record<Lang, string>> = {
-  'agent-course': { zh: 'Agent 落地课程', en: 'Deploying AI Agents', ja: 'Agent 導入コース' },
+  'agent-course': { zh: 'Agent 落地课程', en: 'AI Agent Deployment Course', ja: 'Agent 導入コース' },
 };
 
 export const ui = {
@@ -68,7 +68,7 @@ export const ui = {
     readOriginal: '中国語の原文を読む',
     readHere: '日本語で読む',
     lastVerified: '情報の最終確認日',
-    staleWarning: 'この記事の情報は半年以上確認されていません。参考にする際はご注意ください。',
+    staleWarning: 'この記事の情報は半年以上確認されていません。業界の変化は速いため、参考にする際はご注意ください。',
     updated: '更新',
     series: 'シリーズ',
     toc: '目次',
@@ -82,7 +82,7 @@ export const ui = {
       'Doing the unglamorous FDE work every day, convinced AGI arrives within three years.',
     ],
     navLabel: 'Main navigation',
-    nav: { notes: 'Field Notes', analysis: 'Analysis', lab: 'Tools', odd: 'Oddities', about: 'About' },
+    nav: { notes: 'Field Notes', analysis: 'Industry Analysis', lab: 'Tools', odd: 'Oddities', about: 'About' },
     navDesc: {
       notes: 'Field notes from deploying AI agents inside real companies: iterating on Skills, research methods, and the pitfalls.',
       analysis: 'AI industry analysis without the fearmongering: what AI can really do, and where it stops.',

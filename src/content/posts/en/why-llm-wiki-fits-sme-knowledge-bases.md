@@ -8,7 +8,7 @@ machineTranslated: true
 sourceHash: 3eabf5473c02
 ---
 
-In April 2026, Andrej Karpathy published a gist under two thousand words proposing that LLMs maintain a Markdown wiki. Six months later, there are dozens of open-source implementations on GitHub, and Meta has built a similar system internally. For small and mid-sized businesses, the significance of this approach isn't that it's "another new tool"—it's that it makes "company knowledge bases" actually maintainable for the first time.
+> In April 2026, Andrej Karpathy published a gist under two thousand words proposing that LLMs maintain a Markdown wiki. Six months later, there are dozens of open-source implementations on GitHub, and Meta has built a similar system internally. For small and mid-sized businesses, the significance of this approach isn't that it's "another new tool"—it's that it makes "company knowledge bases" actually maintainable for the first time.
 
 ## TL;DR
 
@@ -34,15 +34,15 @@ Karpathy's design has three layers:
 
 ```mermaid
 flowchart TB
-    R["raw/ Raw sources (read-only, immutable)<br/>Raw sources (immutable)<br/>Meeting notes · contracts · manuals · interview records"]
-    P["_proposals/ Change proposals<br/>Change proposals"]
-    W["wiki/ Compiled pages<br/>Compiled pages<br/>Entity pages · concept pages · decision records · work methods<br/>Every conclusion links back to raw"]
-    S["schema: AGENTS.md / CLAUDE.md<br/>Rules co-evolved by humans and LLM<br/>Co-evolved rules"]
+    R["raw/ Raw sources (read-only, immutable)<br/>Meeting notes · contracts · manuals · interview records"]
+    P["_proposals/ Change proposals"]
+    W["wiki/ Compiled pages<br/>Entity pages · concept pages · decision records · work methods<br/>Every conclusion links back to raw"]
+    S["schema: AGENTS.md / CLAUDE.md<br/>Rules co-evolved by humans and LLM"]
 
     R -- "① Ingest: compile<br/>Summary → update relevant pages → index.md → log.md" --> P
-    P -- "Human review<br/>Human review" --> W
-    W -- "② Query: answer with citations<br/>Answer with citations" --> Q["Answer"]
-    Q -- "File good answers back<br/>File good answers back" --> P
+    P -- "Human review" --> W
+    W -- "② Query: answer with citations" --> Q["Answer"]
+    Q -- "File good answers back" --> P
     W -- "③ Lint: weekly health check<br/>Contradictions · outdated · orphan pages · missing links" --> P
     S -. "Governs all operations" .-> R
     S -.-> W
@@ -85,8 +85,8 @@ GraphRAG handles multi-hop questions and global topics well, but it's expensive.
 | Agent-Accessible | **Yes** | Difficult | Yes, but Slow | Yes | Yes |
 | Accumulates | **Yes** | No | No | No | Partial |
 | Portable | **Best** (Markdown + Git) | Poor | Fair | Fair | Poor |
-| Permissions | Weak | Fair | **Strong** | Developable | Developable |
-| Scale | ~100 sources / topics | 50–600 / notebook | Large | Large | Large but Expensive |
+| Permissions | Weak | Fair | **Strong** | Custom-built | Custom-built |
+| Scale | ~100 sources / topic | 50–600 sources / notebook | Large | Large | Large but Expensive |
 
 ## 4. Is LLM-Wiki Perfect?
 
@@ -104,7 +104,7 @@ What matters more then is **usability**: Employees open a desktop Agent client, 
 
 First, the more Agents edit, the more drift happens: LLM summaries look accurate but lose information. Second, models like Claude and GPT tend toward verbose defaults when unconstrained—entries get longer and longer.
 
-The fix is straightforward: don't let Agents modify the raw sources, only cite facts precisely, or stricter: let Agents write proposals only, with humans deciding what gets merged.
+The fix is straightforward: don't let Agents modify the raw sources, require exact facts to be cited directly, or go even stricter—only let Agents write proposals, with humans deciding what gets merged.
 
 ### 4.3 Even the Best Architecture Needs Maintenance
 
@@ -124,7 +124,7 @@ Knowledge bases are for slow-moving judgments and rules. Whether RAG or wiki, th
 
 For many small and mid-sized non-tech companies, the first reason for not using AI is "we can't imagine where to use it" and "we lack the talent to push it forward."
 
-A mature Agent should find its own work to do. If the wiki holds not just knowledge but work methods—how to handle quote requests, how to judge returns, how to generate reports—Agents can find the approach in the knowledge base, combine it with Claude or GPT's current desktop and web automation abilities, and get the job done. Employees don't have to figure out "where AI fits" first—they just say what they need done, and the Agent looks up how the company does it. "We can't imagine where this applies"—that problem shrinks.
+A mature Agent should figure out how to do its work on its own. If the wiki holds not just knowledge but work methods—how to handle quote requests, how to judge returns, how to generate reports—Agents can look up the approach in the knowledge base, combine it with Claude or GPT's current desktop and web automation abilities, and get the job done. Employees don't have to figure out "where AI fits" first—they just say what they need done, and the Agent looks up how the company does it. "We can't imagine where this applies"—that problem shrinks.
 
 Note: deciding what work warrants automation is still a business call. When Agents act on your desktop or web, steps involving placing orders, processing payments, or sending outbound messages should stay human-confirmed—especially if you haven't set hard boundaries for the Agent.
 
@@ -134,7 +134,7 @@ Have Agents interview your long-serving employees. The reason their knowledge is
 
 A few approaches:
 - **Ask about concrete cases, not abstract rules.** "How did you handle that return last time?" gets better answers than "What are the return rules?"
-- **Store interview transcripts in raw/, then have the person review compiled pages before they're merged in.**
+- **Store raw interview transcripts in `raw/`**, then have the veteran review the compiled pages before merging them in.
 - **Use lint to find gaps.** Concepts without pages or conclusions without sources become your next interview checklist.
 
 ![Veteran employees holding decades of unwritten rules in their heads: stop asking them to write docs, have an Agent interview them on real cases](../../pic/memes/llm-wiki-veteran-interview.png)

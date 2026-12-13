@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 598" width="920" height="598" role="img" aria-labelledby="t4 d4">
+  <title id="t4">四大 SDD 工作流定位矩阵与“拆零件缝合”甜点路线图</title>
+  <desc id="d4">横轴为工程协调税（耗时、Token、上手门槛），纵轴为规则确定性与防作弊强度。对比纯 Vibe Coding、Spec-Kit、BMAD-METHOD、Superpowers 与 graph-workflow 的定位，并标注以轻量框架为底座叠加 gw 三件套的高性价比甜点区。</desc>
+  <style>
+    :root {
+      --bg: #0c0e0d;
+      --panel: #131614;
+      --panel2: #181c19;
+      --fg: #d6dbd4;
+      --bright: #f3f5f1;
+      --muted: #8a928b;
+      --line: #282e29;
+      --grid: #1e231f;
+      --amber: #f2b33d;
+      --amber-bg: rgba(242, 179, 61, 0.12);
+      --green: #7bd88f;
+      --green-bg: rgba(123, 216, 143, 0.11);
+      --red: #ff7a70;
+      --red-bg: rgba(255, 122, 112, 0.08);
+      --cyan: #6cc4d9;
+      --cyan-bg: rgba(108, 196, 217, 0.12);
+      --sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f1e8;
+        --panel: #ebe7da;
+        --panel2: #e4dfd0;
+        --fg: #2a2d27;
+        --bright: #11130f;
+        --muted: #606459;
+        --line: #cfc8b5;
+        --grid: #dcd6c6;
+        --amber: #9a5800;
+        --amber-bg: rgba(154, 88, 0, 0.1);
+        --green: #226a31;
+        --green-bg: rgba(34, 106, 49, 0.09);
+        --red: #b42318;
+        --red-bg: rgba(180, 35, 24, 0.07);
+        --cyan: #11697f;
+        --cyan-bg: rgba(17, 105, 127, 0.1);
+      }
+    }
+    text { font-family: var(--sans); fill: var(--fg); }
+    .mono { font-family: var(--mono); }
+    .title { font-size: 20px; font-weight: 700; fill: var(--bright); }
+    .sub { font-size: 13px; fill: var(--muted); }
+    .axis-t { font-size: 12.5px; font-weight: 700; fill: var(--bright); }
+    .axis-s { font-size: 11px; fill: var(--muted); }
+    .quad { font-size: 11.5px; font-weight: 700; }
+    .node-t { font-size: 13px; font-weight: 700; fill: var(--bright); }
+    .node-s { font-size: 11px; fill: var(--muted); }
+    .side-h { font-size: 14px; font-weight: 700; fill: var(--bright); }
+    .side-b { font-size: 12px; font-weight: 700; fill: var(--bright); }
+    .side-p { font-size: 11.5px; fill: var(--fg); }
+    .badge { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .foot { font-size: 12px; fill: var(--fg); }
+    .foot-m { font-size: 11.5px; fill: var(--muted); }
+    .c-amber { fill: var(--amber); }
+    .c-cyan { fill: var(--cyan); }
+    .c-green { fill: var(--green); }
+    .c-red { fill: var(--red); }
+    .c-muted { fill: var(--muted); }
+  </style>
+
+  <defs>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arr-amber2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="598" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" class="title">四大 SDD 工作流选型矩阵：约束确定性 vs 协调工程税</text>
+  <text x="32" y="62" class="sub">按代码预期寿命与返工代价落位——没有通杀银弹，务实做法是以轻量流派为底座，拆走重框架最值钱的三件套</text>
+  <line x1="32" y1="78" x2="888" y2="78" stroke="var(--line)" stroke-dasharray="4 4"/>
+
+  <!-- Main 2D Plot: x=86..610 (w=524), y=104..456 (h=352) -->
+  <g>
+    <!-- Plot Background -->
+    <rect x="86" y="104" width="524" height="352" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+
+    <!-- Sweet Spot Zone (Top-Left) -->
+    <rect x="94" y="112" width="248" height="162" rx="5" fill="var(--green-bg)" stroke="var(--green)" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+    <text x="106" y="132" class="quad c-green">★ 高性价比甜点区（低摩擦 + 硬护栏）</text>
+
+    <!-- Ceremony Trap Zone (Bottom-Right) -->
+    <rect x="354" y="286" width="248" height="162" rx="5" fill="var(--red-bg)" stroke="var(--red)" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+    <text x="590" y="438" text-anchor="end" class="quad c-red">⚠ 警惕仪式感陷阱（文档通胀 / 传话失真）</text>
+
+    <!-- Quadrant Divider Lines -->
+    <line x1="348" y1="104" x2="348" y2="456" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <line x1="86" y1="280" x2="610" y2="280" stroke="var(--line)" stroke-dasharray="4 4"/>
+
+    <!-- Other Quadrant Corner Labels -->
+    <text x="596" y="128" text-anchor="end" class="axis-s">重装确定性区（跨周核心系统）</text>
+    <text x="102" y="444" class="axis-s">极速试错区（寿命 &lt; 1 周）</text>
+
+    <!-- Y Axis Label (vertical text on left) -->
+    <text x="46" y="280" text-anchor="middle" transform="rotate(-90 46 280)" class="axis-t">规则确定性与防作弊强度  →</text>
+    <text x="78" y="118" text-anchor="end" class="axis-s">硬拦截</text>
+    <text x="78" y="284" text-anchor="end" class="axis-s">中</text>
+    <text x="78" y="450" text-anchor="end" class="axis-s">软约定</text>
+
+    <!-- X Axis Label -->
+    <text x="92" y="473" class="axis-s">极低</text>
+    <text x="348" y="473" text-anchor="middle" class="axis-s">适中</text>
+    <text x="604" y="473" text-anchor="end" class="axis-s">极高（~10× 耗时）</text>
+    <text x="348" y="497" text-anchor="middle" class="axis-t">工程协调税（时间 / Token / 上手门槛）  →</text>
+
+    <!-- Hybrid Cherry-Pick Vector Paths -->
+    <!-- From Superpowers up to Hybrid Sweet Spot -->
+    <path d="M 278 232 Q 252 212 246 186" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber2)"/>
+    <!-- From graph-workflow cherry-picking 3 parts into Hybrid Sweet Spot -->
+    <path d="M 508 154 Q 395 130 278 164" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-green)"/>
+    <rect x="346" y="130" width="118" height="20" rx="10" fill="var(--bg)" stroke="var(--green)" stroke-opacity="0.6"/>
+    <text x="405" y="144" text-anchor="middle" class="badge c-green">拆走最值钱三件套</text>
+
+    <!-- Node 0: Pure Vibe Coding -->
+    <g transform="translate(132, 408)">
+      <circle cx="0" cy="0" r="7" fill="var(--muted)"/>
+      <text x="14" y="-2" class="node-t c-muted">纯 Vibe Coding</text>
+      <text x="14" y="14" class="node-s">一次性工具 / 探索型原型</text>
+    </g>
+
+    <!-- Node 1: Spec-Kit -->
+    <g transform="translate(186, 330)">
+      <circle cx="0" cy="0" r="8" fill="var(--cyan)"/>
+      <text x="14" y="-3" class="node-t c-cyan">Spec-Kit (GitHub)</text>
+      <text x="14" y="13" class="node-s">轻量文档契约基线 · 最易上手</text>
+    </g>
+
+    <!-- Node 2: BMAD-METHOD -->
+    <g transform="translate(454, 344)">
+      <circle cx="0" cy="0" r="8" fill="var(--red)"/>
+      <text x="0" y="24" text-anchor="middle" class="node-t c-red">BMAD-METHOD</text>
+      <text x="0" y="40" text-anchor="middle" class="node-s">敏捷角色分工 · 建议仅取规划期</text>
+    </g>
+
+    <!-- Node 3: Superpowers -->
+    <g transform="translate(284, 240)">
+      <circle cx="0" cy="0" r="9" fill="var(--amber)"/>
+      <text x="15" y="-3" class="node-t c-amber">Superpowers (obra)</text>
+      <text x="15" y="13" class="node-s">日常主力 · TDD + 子代理双审</text>
+    </g>
+
+    <!-- Node 4: graph-workflow -->
+    <g transform="translate(520, 162)">
+      <circle cx="0" cy="0" r="9" fill="var(--green)"/>
+      <text x="0" y="25" text-anchor="middle" class="node-t c-green">graph-workflow (gw)</text>
+      <text x="0" y="41" text-anchor="middle" class="node-s">状态机硬拦截 · 盲测金库 + Punk</text>
+    </g>
+
+    <!-- Target Node: Hybrid Cherry-Pick -->
+    <g transform="translate(238, 172)">
+      <polygon points="0,-11 11,0 0,11 -11,0" fill="var(--green)" stroke="var(--bg)" stroke-width="2"/>
+      <text x="-18" y="-3" text-anchor="end" class="node-t c-green">跨流派缝合方案</text>
+      <text x="-18" y="13" text-anchor="end" class="node-s">轻量底座 + 硬护栏</text>
+    </g>
+  </g>
+
+  <!-- Right Sidebar: Pragmatic Hybrid Recipe (x=632..888, w=256) -->
+  <g transform="translate(632, 104)">
+    <rect x="0" y="0" width="256" height="352" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+    <rect x="0" y="0" width="256" height="3" rx="1.5" fill="var(--green)"/>
+    <text x="16" y="28" class="badge c-green">PRAGMATIC RECIPE</text>
+    <text x="16" y="50" class="side-h">务实“拆零件缝合”配方</text>
+    <line x1="16" y1="62" x2="240" y2="62" stroke="var(--line)"/>
+
+    <!-- Base Box -->
+    <rect x="14" y="74" width="228" height="62" rx="5" fill="var(--amber-bg)" stroke="var(--amber)" stroke-opacity="0.5"/>
+    <text x="26" y="95" class="badge c-amber">BASE · 保住 80% 速度</text>
+    <text x="26" y="114" class="side-b">Superpowers / Spec-Kit</text>
+    <text x="26" y="129" class="node-s">维持日常低摩擦、流畅主循环</text>
+
+    <!-- Plus -->
+    <text x="128" y="156" text-anchor="middle" class="side-h c-green">+</text>
+
+    <!-- Cherry-pick Box -->
+    <rect x="14" y="164" width="228" height="174" rx="5" fill="var(--green-bg)" stroke="var(--green)" stroke-opacity="0.5"/>
+    <text x="26" y="185" class="badge c-green">ADD-ON · 拆走 gw 三件套</text>
+
+    <text x="26" y="209" class="side-b">1. Gate 1 决策与审批表</text>
+    <text x="26" y="225" class="side-p">模糊分支与高危操作逼人拍板</text>
+
+    <text x="26" y="251" class="side-b">2. Punk 黑盒视觉验收</text>
+    <text x="26" y="267" class="side-p">不读源码，只看 PRD + 截图挑刺</text>
+
+    <text x="26" y="293" class="side-b">3. 高频踩坑写进机械 Hook</text>
+    <text x="26" y="309" class="side-p">反复犯的错踢出 Prompt，改成</text>
+    <text x="26" y="325" class="side-p">20 行 Git / CLI 硬校验脚本</text>
+  </g>
+
+  <!-- Footer Lifecycle Policy Box -->
+  <rect x="32" y="518" width="856" height="62" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="48" y="541" class="foot">按代码“预期寿命”分级治理：寿命 &lt; 1 周（一次性工具/原型）→ 纯 Vibe Coding，但严禁把原型直接带入生产仓库。</text>
+  <text x="48" y="563" class="foot-m">寿命 &gt; 1 个月（核心业务）→ 轻量 SDD + 异构红队 Review + 锁定验收测试；跨周多里程碑高风险状态机 → 上 graph-workflow 全套护栏。</text>
+</svg>

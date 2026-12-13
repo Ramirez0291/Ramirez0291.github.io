@@ -63,7 +63,7 @@ export function siteSchema(lang: Lang) {
       // One person, one URL: the original about page, whichever language links to it.
       url: absoluteUrl('/about/'),
       jobTitle: AUTHOR.jobTitle,
-      description: t.whoami.join('。'),
+      description: t.whoami.join(lang === 'en' ? '. ' : '。'),
       knowsAbout: ['AI agents', 'Forward deployed engineering', 'Agent Skills', 'Enterprise AI adoption'],
       sameAs: AUTHOR.links.map((link) => link.href),
     },

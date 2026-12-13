@@ -2,22 +2,22 @@
 
 ## Who I am
 
-A cyber nomad living in Japan, open source software author, self-proclaimed analyst. By day I do the dirty, tiring work that looks like a Forward Deployed Engineer's job, and right now I want some flowing custard buns. I'm convinced AGI will be here within three years.
+A cyber nomad living in Japan, open-source software author, and self-proclaimed analyst. Day to day, I do the unglamorous grunt work—much like an FDE (Forward Deployed Engineer). Right now I'm craving molten salted-egg custard buns, and I'm convinced AGI will arrive within three years.
 
 ## What's here
 
 - **Agent deployment field notes**
-  - Recording real Agent deployment cases I've unilaterally judged as "successful."
+  - Real-world agent deployment cases that I have unilaterally declared "successful."
 - **Agent deployment course materials**
-  - Continuously updating portions of my open source Agent deployment courses and methodologies.
+  - Ongoing updates to the open-source portions of my agent deployment course and methodology.
 - **Industry analysis**
-  - If you're an all-in AI zealot entrepreneur, here's a bucket of cold water to cool your brain; if you're a committed anti-AI person, come see what AI can actually do in the field.
+  - If you're an all-in AI zealot of a business owner, here's a bucket of cold water to clear your head; if you're a staunch AI skeptic, come see what AI can actually do in the field.
 
 ## What I can do for you
 
-~~I can catch you with the most straightforward, no-nonsense approach.~~
+~~I'll fiercely have your back—in the bluntest, most straight-shooting way possible.~~
 
-- **To organizational decision makers and explorers:**
-  Provide systematized training that doesn't peddle anxiety, helping you objectively and neutrally understand AI's strengths and ability boundaries, and draw a business roadmap that actually works.
-- **To frontline managers and business owners:**
-  Take you and your team past the "toy stage," master the deployment methods for safely and efficiently leveraging AI to improve real business workflows.
+- **For organizational decision-makers and explorers:**
+  Structured training with zero fearmongering—helping you objectively and neutrally separate what AI genuinely excels at from where its limits lie, and map out a business roadmap that actually holds up.
+- **For frontline managers and business leads:**
+  Helping you and your team move past the "toy stage" and master practical deployment methods to use AI safely and effectively in real business workflows.

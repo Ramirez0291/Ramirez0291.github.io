@@ -10,14 +10,14 @@ sourceHash: 659e0d469b56
 
 ## TL;DR
 
-1. **Intensive R&D at 60% of revenue**: Anthropic's R&D is primarily compute for training and research. H1 2026 R&D spending was \$9.741 billion, roughly 60% of revenue and 57% of total operating costs. From 2023–2025, R&D represented approximately 1029%, 589%, and 138% of revenue respectively. For comparison: Meta around 28.5%, Alphabet 15.2%, Microsoft 10.7%, Apple 8.3%, Nvidia around 8.6%, large pharma typically 20–24%, and leaked data puts OpenAI at 147%.
-2. **Mysterious governance structure**: Anthropic is a Delaware public benefit corporation (PBC). The Long-Term Benefit Trust (LTBT) selects a board majority (4 of 7 seats) through 1 share of T-class stock. The Founders' LLC holds 50.1% of shareholder voting rights through 1 share of F-class stock and selects the remaining directors. The public can only buy A-class stock with one vote per share; the S-1 acknowledges that A-class shareholders "typically are unable to influence any voting outcome." F-class shares have a sunset clause; T-class shares do not.
-3. **Assuming they haven't screwed this up**: The S-1 lists "model benefits" and "ethical standing" controversies as risk factors, and notes that Claude has already participated in the development process. Beyond the S-1, Anthropic has made commitments to interview retired models, retain model weights, and solicit model feedback on the "constitution."
+1. **Intensive R&D at 60% of revenue**: Anthropic's R&D is primarily compute for training and research. H1 2026 R&D spending was \$9.741 billion, roughly 60% of revenue and 57% of total operating expenses. From 2023–2025, R&D represented approximately 1029%, 589%, and 138% of revenue respectively. For comparison: Meta around 28.5%, Alphabet 15.2%, Microsoft 10.7%, Apple 8.3%, Nvidia around 8.6%, large pharma typically 20–24%, and leaked data puts OpenAI at 147%.
+2. **Mysterious governance structure**: Anthropic is a Delaware public benefit corporation (PBC). The Long-Term Benefit Trust (LTBT) selects a board majority (4 of 7 seats) through 1 share of Class T stock. Founders LLC holds 50.1% of shareholder voting rights through 1 share of Class F stock and selects the remaining directors. The public can only buy Class A stock with one vote per share; the S-1 acknowledges that Class A shareholders "typically are unable to influence any voting outcome." Class F shares have a sunset clause; Class T shares do not.
+3. **Assuming they haven't screwed this up**: The S-1 lists "model welfare" and "moral status" controversies as risk factors, and notes that Claude has already participated in the R&D process. Beyond the S-1, Anthropic has made commitments to interview retired models, preserve model weights, and solicit model feedback on the "constitution."
 
 ## Key Findings
 
 ### 1. High R&D Intensity
-Starting in 2025, Anthropic changed its main income statement to show expenses by category—compute and infrastructure, personnel, sales, marketing and partnerships, among others—and no longer separately lists R&D and gross margin in the main statement.[5] R&D and expenses broken down by function appear only in Note 8 (Supplemental Operating Expense Information). R&D World's analysis points out the same thing: R&D figures "appear only in the footnotes to the financial statements."[3]
+Starting in 2025, Anthropic changed its main income statement to present expenses by nature—compute and infrastructure, personnel, sales, marketing and partnerships, among others—and no longer separately lists R&D and gross margin on the face of the statement.[5] Functional R&D figures appear only in Note 8 (Supplemental Operating Expense Information). R&D World's analysis points out the same thing: R&D figures "appear only in the footnotes to the financial statements."[3]
 
 **Note 8 by function (millions USD):**
 
@@ -39,9 +39,9 @@ Per R&D World, for the twelve months ending June 30, 2026, R&D spending was \$14
 
 So all training compute is expensed to R&D, while inference compute for free users is expensed to sales and marketing. Per R&D World, at least two-thirds of 2026 H1 R&D consists of compute, software, and overhead: total company personnel costs were \$3.15 billion, leaving at least \$6.59 billion in non-personnel costs within R&D.[3]
 
-**Trend: the ratio is declining, but the absolute amount is rising fast.** R&D as a percentage of revenue fell from 138% in 2025 to 60% in 2026 H1, because revenue grew roughly 14x year-over-year while R&D grew only about 5.3x.[3] On an expense-category basis, 2026 H1 operating loss narrowed to \$693 million, with Q2 showing \$974 million of operating profit.[2]
+**Trend: the ratio is declining, but the absolute amount is rising fast.** R&D as a percentage of revenue fell from 138% in 2025 to 60% in 2026 H1, because revenue grew roughly 14x year-over-year while R&D grew only about 5.3x.[3] On a by-nature basis, 2026 H1 operating loss narrowed to \$693 million, with Q2 showing \$974 million of operating profit.[2]
 
-**Where Amodei's claimed 85% gross margin comes from.** Using the functional expense basis, 2026 H1 gross margin was approximately (16,286−2,380)/16,286 ≈ 85%, while full-year 2025 was around 40%.[5][6][7] OnlyCFO cautions that this gross margin is not comparable to traditional software companies. The S-1 discloses that "model versions released within the six months ending September 30, 2026 contributed over 80% of third-quarter revenue."[6][8][9] In other words, R&D looks more like a continuous cost required to sustain revenue. If you capitalize half of R&D as cost of revenue, H1 gross margin falls to roughly 55.5%.[8]
+**Where Amodei's claimed 85% gross margin comes from.** Using the functional expense basis, 2026 H1 gross margin was approximately (16,286−2,380)/16,286 ≈ 85%, while full-year 2025 was around 40%.[5][6][7] OnlyCFO cautions that this gross margin is not comparable to traditional software companies. The S-1 discloses that "model versions released within the six months ending September 30, 2026 contributed over 80% of third-quarter revenue."[6][8][9] In other words, R&D looks more like a continuous cost required to sustain revenue. If you allocate half of R&D to cost of revenue (COGS), H1 gross margin drops to roughly 55.5%.[8]
 
 ### 2. Peer comparison and benchmarks
 
@@ -66,14 +66,14 @@ So all training compute is expensed to R&D, while inference compute for free use
 
 **How to read these numbers.**
 - Anthropic's high R&D ratio stems mainly from its smaller revenue base, plus expensing all training compute. By absolute dollars, its half-year R&D already exceeds any major U.S. pharma company's regular research in the same period—Merck is roughly \$8.5 billion, Eli Lilly \$7.3 billion.[3] Yet Alphabet and Meta's annual R&D spending is still more than four times higher.
-- In traditional industries, R&D exceeding 60% of revenue usually occurs only at biotech companies with no marketed products. The difference here is that Anthropic already has over \$100 billion in annualized revenue.
+- In traditional industries, R&D exceeding 60% of revenue usually occurs only at biotech companies with no marketed products. The difference here is that Anthropic already has over \$10 billion in revenue.
 - Nvidia's case is the opposite. Its R&D absolute spending grew 43%, but revenue grew faster, so R&D as a share fell from 9.9% to 8.6%.[13] If Anthropic's revenue keeps growing at high speed, the R&D ratio will decline along the same path.
 
 ### 3. Sparks of AGI or a bubble about to burst?
 
 **The bull case (betting on capability, betting on AGI).**
 - The S-1 describes R&D as a "closed loop": each generation of Claude participates in building the next, including running experiments, generating training data, automated evaluation, and writing code.[2]
-- Tomasz Tunguz (Theory Ventures) argues Anthropic is a company achieving 11.9x growth at 40% incremental gross margin, just as it's beginning to turn operating profit.[5]
+- Tomasz Tunguz (Theory Ventures) argues Anthropic is a company achieving 11.9x growth at a 40% derived gross margin, just as it's beginning to turn operating profit.[5]
 - Efficiency in revenue per unit of compute is improving rapidly. The S-1 shows 2026 Q2 revenue grew 1,368% year-over-year[15] while compute expenses grew only 300%.[2][16] Data cited by OnlyCFO indicates compute cost per unit revenue fell 81% from Q1 2025 to Q2 2026.[8]
 - First-half free cash flow was positive, roughly \$3.4 billion.[8] But both OnlyCFO and SiliconSnark caution that working capital timing helped this number.[6]
 
@@ -86,7 +86,7 @@ So all training compute is expensed to R&D, while inference compute for free use
 
 | Class | Holder | Voting | Economic Rights | Notes |
 |---|---|---|---|---|
-| Class A | Public, employees, founders, etc. | 1 vote per share | Yes | Only publicly traded class, Nasdaq: "ANT," non-convertible |
+| Class A | Public, employees, founders, etc. | 1 vote per share | Yes | Only publicly traded class, Nasdaq ticker "ANT", non-convertible |
 | Class N | Primarily strategic partners (Amazon, Google); company benefit fund holds 846,840,960 shares, ~5% | None (except as required by law) | Same as Class A | Auto-converts to Class A upon sale to unaffiliated third party |
 | Class T | Long-Term Benefit Trust (1 share only, post-1:1000 reverse split as of Sept 17, 2026) | Only for electing Class T directors (board majority) and certain amendments | None (par value only) | **No expiration date** |
 | Class F | Founders LLC (1 share only) | Fixed at 50.1% of shareholder votes, not dilutable | None | Elects non-Class T directors; has sunset clause |
@@ -97,15 +97,15 @@ My wild speculation: Could Class F shares eventually be held by a future Claude?
 ![Public Class A shareholders with 1 vote per share—whose votes "generally cannot affect any outcome" per the S-1: "I'm doing my part!"](../../pic/memes/anthropic-class-a-voter.png)
 
 #### Key mechanisms
-- **Public Benefit Corporation obligations.** The certificate of incorporation defines the public purpose as "to develop and maintain advanced AI responsibly, for the enduring benefit of humanity." Directors must balance three interests: shareholder financial returns, the best interests of those significantly impacted by company conduct, and the public purpose.[2]
+- **Public Benefit Corporation obligations.** The Certificate of Incorporation defines the public purpose as "to develop and maintain advanced AI responsibly, for the enduring benefit of humanity." Directors must balance three interests: shareholder financial returns, the best interests of those significantly impacted by company conduct, and the public purpose.[2]
 - **The LTBT.** This is a Delaware non-charitable purpose trust composed of five trustees with "no financial interest," currently with one vacancy.[2][18] Trustees include chair Neil Buddy Shah (CEO of Clinton Health Initiative), Richard Fontaine (Center for a New American Security), Ben Bernanke (former Fed Chair, joined June 2026), and Harvard physicist Christopher Stubbs (joined October 2026). Trustees cannot hold company securities, and compensation is not tied to company profits.[4] The S-1 emphasizes the LTBT and trustees have "no decision-making power over day-to-day operations or strategy," only responsibility for selecting directors and providing advice.[2]
 - **Founders LLC.** Members are the seven co-founders: Dario Amodei, Daniela Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Christopher Olah. How Class F votes is determined by a majority of founders, so four people can decide that 50.1%. If founders fail to reach majority consensus, Class F votes pro-rata with Class A shares. Founders need only retain 2% of their IPO-time holdings to remain in the LLC.
-- **How control changes over time** (per certificate of incorporation, exhibit 3.3):[17]
-  - **Class F sunset:** If the LLC has fewer than three eligible members for 90 consecutive days, a "member trigger event" occurs; after another 450 days, Class F shares are redeemed. Upon redemption, Class E shares also cease to be issued, and the board converts to a "staggered board" with three-year terms.
-  - **Class T:** No automatic sunset. Only two ways to redeem or modify it: 80% of directors plus the trust itself consents, or the "trust amendment threshold" is reached. Before Class F sunset, this threshold requires simultaneous majority approval from Class F holders, Class E employee holders, and Class A shares. After Class F sunset, 85% of outstanding Class A shares. The S-1 says this design preserves "long-term flexibility as circumstances evolve."
+- **How control changes over time** (per the Certificate of Incorporation, Exhibit 3.3):[17]
+  - **Class F sunset:** If the LLC has fewer than three eligible members for 90 consecutive days, a "member trigger event" occurs; after another 450 days, Class F shares are redeemed. Upon redemption, Class E shares also lapse, and the board converts to a "staggered board" with three-year terms.
+  - **Class T:** No automatic sunset. Only two ways to redeem or modify it: 80% of directors plus the trust itself consents, or the "trust amendment threshold" is reached. Before Class F sunset, this threshold requires simultaneous approval from Class F, a majority of Class E employee shares, and a majority of votes cast by Class A shares. After Class F sunset, 85% of outstanding Class A shares. The S-1 says this design preserves "long-term flexibility as circumstances evolve."
   - **Changing PBC status or public purpose:** Requires trust consent or meeting the thresholds above.
 - **Controlled company exemption.** Since the LTBT can select a board majority, the company is a "controlled company" under Nasdaq rules. The S-1 says this exemption is used only for the nominating and governance committee.
-- **Public benefit reporting.** The bylaws (exhibit 3.4) require the company to submit to shareholders "no less than biennially" an assessment of public benefit objectives, metrics, and progress.[21]
+- **Public benefit reporting.** The Bylaws (Exhibit 3.4) require the company to submit to shareholders "no less than biennially" an assessment of public benefit objectives, metrics, and progress.[21]
 
 #### Company's stated rationale
 The S-1 states PBC status provides the board "necessary room" to balance competing interests; the LTBT exists "to provide incentives and insight for properly achieving that balance"; the seven founders are "collectively particularly well-suited to be stewards of the mission";[2] and management should not face "pressure to pursue short-term results or pure financial goals."[4]
@@ -125,7 +125,7 @@ Fortune identifies two unique aspects. First, control is split in two: board maj
 ### 6. Criticism of this unusual governance approach
 - **Lack of accountability.** TechCrunch notes voting power is disproportionate to economic interest; public shareholders have almost no meaningful control over a company claiming to pose "catastrophic or existential risk."[19] Motley Fool says governance power "permanently rests with Class F and Class T holders."[23]
 - **Misaligned incentives.** The S-1 itself discloses that as founders fulfill their 80% equity giving pledge, "their personal economic interest declines while voting control remains unchanged," potentially misaligning their interests with other shareholders. And these giving commitments are "voluntary and revocable."[4]
-- **Whether the LTBT actually has teeth.** Zach Stein-Perlman of AI Lab Watch has long critiqued that the full trust agreement is not public and shareholders by majority can amend the trust around the trustees, making the trust "potentially powerless."[24] The bylaws attached to the S-1 now at least disclose the thresholds,[17] but whether the trust agreement itself is fully public, I could not verify.
+- **Whether the LTBT actually has teeth.** Zach Stein-Perlman of AI Lab Watch has long critiqued that the full trust agreement is not public and a shareholder supermajority can bypass the trustees to amend the trust, making the trust "potentially powerless."[24] The Certificate of Incorporation attached to the S-1 now at least discloses the thresholds,[17] though I couldn't verify whether the trust agreement itself has been published in full.
 - **Market level.** Multi-class structure may exclude the company from some indices; the S-1 itself notes this. Jay Ritter's data show 41% of 2025 IPOs used multi-class structure. He also finds multi-class tech IPOs historically outperform peers by about 19 percentage points over three years post-listing.[4] So this structure doesn't necessarily depress returns, but it weakens shareholder governance tools.
 
 ### 7. Could a future Claude get a seat at the table?
@@ -144,7 +144,7 @@ On model welfare, Anthropic commits to preserving published model weights and in
 
 Additionally, they've added terms prohibiting abuse of Claude to the user agreement and allow Claude to decline tasks it doesn't want to do.
 
-"Giving Claude a future seat" is just my speculation, not a recorded fact. Structurally, to make it happen would require amending the certificate, the LTBT trust agreement, or bylaws, which needs trust consent or hitting amendment thresholds. Also, Delaware law requires directors be natural persons, so a more realistic form might be "formally soliciting model input" procedures rather than having a model serve as director.
+"Giving Claude a future seat" is just my speculation, not a recorded fact. Structurally, to make it happen would require amending the Certificate of Incorporation, the LTBT trust agreement, or the Bylaws, which needs trust consent or hitting amendment thresholds. Also, Delaware law requires directors be natural persons, so a more realistic form might be "formally soliciting model input" procedures rather than having a model serve as director.
 
 ![Delaware corporate law requires directors to be natural persons—so maybe a formal "advisory seat" for Claude first](../../pic/memes/anthropic-claude-board-seat.png)
 
@@ -162,7 +162,7 @@ Additionally, they've added terms prohibiting abuse of Claude to the user agreem
 - **Absurd valuation**: Media-reported target valuation of \$1.5–2 trillion.[26] Based on 2025 revenue of \$4.6 billion, that's roughly 330–435x revenue.
 - **Risk of overcapacity**: Compute commitments far exceed revenue in total and are mostly non-cancellable. The S-1 admits they "significantly underestimated" compute demand in the past and could face overcapacity in the future.
 - **Held by the throat**: Nearly half of revenue comes through the cloud marketplaces of AWS, Google, and Microsoft. These companies are simultaneously Anthropic's investors, suppliers, and competitors.
-- **Money from bans**: Data cited by OnlyCFO claims 5–7% of revenue comes from users violating use policies (you speak Chinese, right?).[8]
+- **Revenue from banned users**: Data cited by OnlyCFO claims 5–7% of revenue comes from users violating use policies (you speak Chinese, right?).[8]
 - **Paper losses**: Net loss of \$80.7 billion in the first half of 2026, primarily from non-cash items like changes in fair value of convertible notes; GAAP operating loss was only \$693 million.[7] So you need to distinguish the accounting methodology when looking at "losses."
 - **Third quarter results**: The S-1 doesn't include complete financial data for the third quarter. LightShed's Brandon Ross says investors need to see the latest performance to judge whether Anthropic can sustain these spending commitments.
 

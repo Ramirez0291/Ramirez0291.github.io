@@ -6,7 +6,7 @@ const c = workflowContent(lang);
 const t = {
   zh: { title: '独立任务并行实现，失败在任务内回流', scroll: '窄屏可左右滑动查看完整连线；点击节点查看说明。', fork: '依赖已满足 · 标记 parallel · 无 conflicts_with 冲突', lane: '独立任务', parallel: 'Coder A ∥ Coder B：独立 worktree，并发数由 parallel_max 限制', merge: '逐个合并 + main 测试 → 全部完成', join: '通过验收的任务逐个进入合并', next: '批准后 → 下一里程碑', stop: '结束 / 停止', retry: ['R1：测试方案不符 → 修订 brief，Tester 重写', 'R2：代码审查失败 → Coder 修正，再审查', 'R3：隐藏测试失败 → burn，Tester 重新出题'], key: '虚线 = 条件回流；实线 = 通过后前进；两列 = 独立任务示例。', scope: '并行发生在任务之间；每条任务内部仍遵循测试先行。Main 审查、合并及里程碑验收由主流程协调。' },
   en: { title: 'Independent tasks run concurrently; failures loop within each task', scroll: 'On narrow screens, scroll sideways to follow every edge. Select nodes for details.', fork: 'Dependencies met · marked parallel · no conflicts_with overlap', lane: 'Independent task', parallel: 'Coder A ∥ Coder B: separate worktrees, bounded by parallel_max', merge: 'Sequential merge + main tests → all tasks done', join: 'Accepted tasks enter the merge queue', next: 'Approved → next milestone', stop: 'Finish / stop', retry: ['R1: invalid test plan → amend brief, rerun Tester', 'R2: failed code review → Coder fixes, then review again', 'R3: failed held-out tests → burn, Tester replans'], key: 'Dashed = conditional return; solid = pass forward; columns = example independent tasks.', scope: 'Concurrency is across tasks. Each task remains test-first. Main coordinates review, sequential merging and milestone acceptance.' },
-  ja: { title: '独立タスクは並行実装し、不合格はタスク内で戻す', scroll: '狭い画面では横にスクロールできます。ノードを選ぶと詳細を表示します。', fork: '依存解決済み · parallel 指定 · conflicts_with の競合なし', lane: '独立タスク', parallel: 'Coder A ∥ Coder B：別 worktree、同時実行数は parallel_max で制限', merge: '逐次マージ + main テスト → 全タスク完了', join: '合格したタスクを順にマージ', next: '承認 → 次のマイルストーン', stop: '完了 / 停止', retry: ['R1：テスト計画が不適切 → brief 修正、Tester 再実行', 'R2：コードレビュー不合格 → Coder 修正、再レビュー', 'R3：隠しテスト不合格 → burn、Tester が再設計'], key: '破線＝条件付きの戻り、実線＝合格後の前進、2 列＝独立タスクの例。', scope: '並行化はタスク間で行い、各タスクではテストを先に作ります。Main がレビュー、逐次マージ、マイルストーン検収を調整します。' },
+  ja: { title: '独立タスクは並行実装し、不合格はタスク内で戻す', scroll: '狭い画面では横にスクロールできます。ノードを選ぶと詳細を表示します。', fork: '依存解決済み · parallel 指定 · conflicts_with の競合なし', lane: '独立タスク', parallel: 'Coder A ∥ Coder B：別 worktree、同時実行数は parallel_max で制限', merge: '逐次マージ + main テスト → 全タスク完了', join: '合格したタスクを順にマージ', next: '承認 → 次のマイルストーン', stop: '完了 / 停止', retry: ['R1：テスト計画が不適切 → brief 修正、Tester 再実行', 'R2：コードレビュー不合格 → Coder 修正、再レビュー', 'R3：隠しテスト不合格 → 破棄、Tester が再設計'], key: '破線＝条件付きの戻り、実線＝合格後の前進、2 列＝独立タスクの例。', scope: '並行化はタスク間で行い、各タスクではテストを先に作ります。Main がレビュー、逐次マージ、マイルストーン検収を調整します。' },
 }[lang];
 const nodes = [
   { i: 0, x: 295, y: 20, suffix: '' }, { i: 1, x: 295, y: 120, suffix: '' },
@@ -18,7 +18,7 @@ const nodes = [
 <div class="graph-scroll" tabindex="0" role="region" aria-label={t.title}>
   <svg class="workflow-graph" viewBox="0 0 760 1060" aria-labelledby="topology-title topology-desc">
     <title id="topology-title">{t.title}</title>
-    <desc id="topology-desc">{t.scope} {t.retry.join('。')}</desc>
+    <desc id="topology-desc">{t.scope} {t.retry.join(lang === 'en' ? '. ' : '。')}{lang === 'en' ? '.' : '。'}</desc>
     <defs>
       <marker id="forward-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="var(--fg)" /></marker>
       <marker id="return-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="var(--red)" /></marker>

@@ -12,7 +12,7 @@ sourceHash: 4eb89cada9b8
 
 **Treat Skills like software: start from real failures, include both documentation and tests; the documentation only explains what the model doesn't know; ensure format through validation scripts; after each task, review with real execution traces, turn each failure into a Gotcha and a test case; retest when switching models, retire if no detectable difference.**
 
-## 1. My 7 Experiences
+## 1. My 7 Takeaways
 
 1. Don't pile up counterexamples; if one sentence can block it, write one sentence
 2. Don't make Skills too large; for example, don't cram a dozen video styles into video production
@@ -20,7 +20,7 @@ sourceHash: 4eb89cada9b8
 4. Leave Claude some freedom; there will be surprises
 5. Specify recommended information sources and how to search them
 6. After each task, debrief with the lead Agent responsible for it
-7. Skills should include: task sequencing, common problem solving, common misconceptions, reference materials, anti-pattern troubleshooting guide, test set
+7. Skills should include: workflow steps, common troubleshooting, common pitfalls, reference materials, an anti-pattern playbook, and a test suite
 
 Additionally, a few more widely recognized precautions:
 
@@ -46,7 +46,7 @@ Counterexamples naturally accumulate; every time you hit a pitfall you want to a
 
 > Rule: **Gotchas can be long, but each item should be short; merge similar ones into one.**
 
-### 2.2 Don't Make It All-in-One: Agents Won't Give You an A for Performance Just Because Your Skill Has More Pages
+### 2.2 Don't Make It All-in-One: Agents Won't Give You an "A" on Your Performance Review Just Because Your Skill Has More Pages
 
 Take video production as an example: a dozen styles shouldn't be crammed into SKILL.md. How to split depends on **whether the workflow is the same**:
 
@@ -96,7 +96,7 @@ Write goals and constraints, not every step. But freedom has limits: the more fr
 
 ### 2.5 Specify Recommended Information Sources and Search Methods
 
-Specifying in the Skill "where to look and how to search" reduces wasted tokens on blind searching by Agents and improves accuracy. For details, see [Teaching Your Agent How to Research](https://rami0291.com/notes/let-your-agent-know-how-to-research/).
+Specifying in the Skill "where to look and how to search" reduces wasted tokens on blind searching by Agents and improves accuracy. For details, see [Teach Your Agent to Search](https://rami0291.com/en/notes/let-your-agent-know-how-to-research/).
 
 
 | What you need | Preferred source | Search method | Last verified |
@@ -135,20 +135,20 @@ Four observation signals from Anthropic:
 ```
 my-skill/
 ├── SKILL.md
-│   ├── frontmatter: name + description  ← 入口：做什么 / 何时用 / 何时不用 / 用户会说的触发词
-│   ├── 作业顺序 Workflow                ← 写目标与约束，不写每一步
-│   ├── Gotchas 常见误区                 ← 每条一句，同类合并
-│   └── 路由表 Routing table             ← 遇到什么症状 / 风格 → 读哪个文件
+│   ├── frontmatter: name + description  ← Entry point: what it does / when to use / when not to / user trigger phrases
+│   ├── Workflow                         ← State goals and constraints, not every step
+│   ├── Gotchas                          ← One sentence per item; merge similar ones
+│   └── Routing table                    ← Given symptom or style → which file to read
 ├── references/
-│   ├── troubleshooting.md               ← 常见问题解决 + 反模式排查手册
-│   ├── sources.md                       ← 推荐资料来源与检索方法
-│   └── styles/*.md                      ← 按需加载的变体
+│   ├── troubleshooting.md               ← Common fixes + anti-pattern playbook
+│   ├── sources.md                       ← Recommended sources and search methods
+│   └── styles/*.md                      ← On-demand style variants
 ├── scripts/
-│   └── validate.py                      ← 输出检测
+│   └── validate.py                      ← Output validation
 └── evals/
-    ├── triggers.csv                     ← 触发测试 id,should_trigger,prompt
-    ├── cases/                           ← 质量测试集（来自真实失败）
-    └── README.md                        ← 基线结果 + 退役条件（出口）
+    ├── triggers.csv                     ← Trigger tests: id,should_trigger,prompt
+    ├── cases/                           ← Quality test suite (from real failures)
+    └── README.md                        ← Baseline results + retirement criteria (exit)
 ```
 
 The description and retirement conditions can be added as needed.

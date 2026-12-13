@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // Fills in the English and Japanese versions of every Chinese post (and the about page) with
-// machine translations from Claude Haiku, through the local `claude` CLI and your own login.
+// machine translations from Claude (default: Sonnet), through the local `claude` CLI and your own login.
 //
-//   npm run translate                     translate what is missing or out of date
-//   npm run translate -- --dry-run        only list what would change
-//   npm run translate -- --only <slug>    just one post (the file name without .md; "about" for the about page)
-//   npm run translate -- --lang en        just one target language
-//   npm run translate -- --force          retranslate even the translations that are up to date
+//   npm run translate                           translate what is missing or out of date (skips draft: true)
+//   npm run translate -- --dry-run              only list what would change
+//   npm run translate -- --only <slug>          just one post (file name without .md; "about" for the about page)
+//   npm run translate -- --lang en              just one target language (en | ja)
+//   npm run translate -- --force                retranslate even translations that are up to date
+//   npm run translate -- --model opus           override Claude model (also via TRANSLATE_MODEL env var)
+//   npm run translate -- --include-drafts       also translate posts with draft: true
+//   npm run translate -- --review               run a separate single-pass QA review comparing ZH vs target
 //
 // A translation is out of date when the hash of its original's title, description and body no
 // longer matches its `sourceHash`. Other frontmatter (dates, category, flags) is copied from the
@@ -16,11 +19,17 @@
 // line to keep hand edits there.
 
 import { spawn } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  ABOUT_MARK_RE,
+  frontmatterScalar,
+  hashSource,
+  lintMarkdownContent,
+  parseFrontmatter,
+} from './lint-translations.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const POSTS = join(ROOT, 'src/content/posts');
@@ -28,11 +37,12 @@ const ABOUT = join(ROOT, 'src/about');
 const GLOSSARY = join(ROOT, 'scripts/translate-glossary.md');
 const SOURCE = 'zh';
 const TARGETS = { en: 'English', ja: 'Japanese' };
-const MODEL = 'haiku';
-const CONCURRENCY = 6;
-// Long posts are sent in pieces cut at "## " headings, so no single reply gets near the output limit.
-const CHUNK_CHARS = 6000;
+const CONCURRENCY = 4;
+// Large enough that most posts translate in a single pass together with frontmatter title/description.
+const CHUNK_CHARS = 18000;
+const CONTEXT_TAIL_CHARS = 600;
 const RETRIES = 2;
+const LINT_RETRIES = 1;
 
 // ---------- arguments ----------
 
@@ -44,9 +54,14 @@ const option = (name) => {
 };
 const DRY = flag('dry-run');
 const FORCE = flag('force');
+const INCLUDE_DRAFTS = flag('include-drafts');
+const REVIEW = flag('review');
 const ONLY = option('only');
 const LANG = option('lang');
+const MODEL = option('model') || process.env.TRANSLATE_MODEL || 'sonnet';
+
 if (LANG && !TARGETS[LANG]) die(`--lang must be one of: ${Object.keys(TARGETS).join(', ')}`);
+if (!MODEL || MODEL.startsWith('--')) die('--model requires a model name (e.g. sonnet, opus, haiku)');
 
 function die(message) {
   console.error(message);
@@ -54,33 +69,6 @@ function die(message) {
 }
 
 // ---------- frontmatter ----------
-
-/** Splits a Markdown file into ordered frontmatter entries (raw text per key) and the body. */
-function parse(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
-  if (!m) return { entries: [], body: text };
-  const entries = [];
-  for (const line of m[1].split(/\r?\n/)) {
-    const key = line.match(/^([A-Za-z][\w-]*):/);
-    if (key) entries.push({ key: key[1], raw: line });
-    else if (entries.length > 0) entries[entries.length - 1].raw += '\n' + line;
-  }
-  return { entries, body: text.slice(m[0].length) };
-}
-
-/** The value of a one-line scalar entry, unquoted. */
-function scalar(entries, key) {
-  const entry = entries.find((e) => e.key === key);
-  if (!entry) return undefined;
-  const value = entry.raw.slice(key.length + 1).trim();
-  if (value.startsWith('"')) return JSON.parse(value);
-  if (value.startsWith("'")) return value.slice(1, -1).replace(/''/g, "'");
-  return value;
-}
-
-function hash(...parts) {
-  return createHash('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 12);
-}
 
 /** The translation's frontmatter: the original's entries in order, with the translated title and description. */
 function frontmatter(sourceEntries, title, description, sourceHash) {
@@ -205,6 +193,15 @@ function compare(a, b) {
     .map((k) => `${k} ${a[k]} -> ${b[k]}`);
 }
 
+/** Returns true if a masked chunk needs translation into `lang`. */
+function needsTranslation(lang, masked) {
+  if (!masked.trim()) return false;
+  // An English-source chunk (no CJK) does not need translation when target is English,
+  // but MUST still be translated when target is Japanese (e.g. zh/graph-workflow.md).
+  if (lang === 'en' && !/[\u3400-\u4dbf\u4e00-\u9fff]/.test(masked)) return false;
+  return true;
+}
+
 // ---------- the model ----------
 
 const glossary = existsSync(GLOSSARY) ? readFileSync(GLOSSARY, 'utf8').trim() : '';
@@ -212,18 +209,22 @@ const glossary = existsSync(GLOSSARY) ? readFileSync(GLOSSARY, 'utf8').trim() : 
 function systemPrompt(lang) {
   const style =
     lang === 'ja'
-      ? '- Japanese: write in the plain だ・である style throughout, as in the existing translations. Use full-width Japanese punctuation, but keep a half-width space between Japanese and Latin words or numbers, as the original does.'
-      : '- English: American spelling. Write as a native technical writer would, not word for word.';
-  return `You translate a Chinese technical blog into ${TARGETS[lang]}. The author, Rami0291, is a Forward Deployed Engineer living in Japan who writes field notes and industry analysis about putting AI agents to work inside companies. Readers are engineers, hiring managers and business leaders.
+      ? '- Japanese: strictly plain だ・である style throughout (never mix です・ます). Use 私 (or omit) for first person; NEVER use お前, 俺, 我は, or 貴様. Use full-width Japanese punctuation, with a half-width space between Japanese text and Latin words or numbers. Never leave Simplified-only Chinese glyphs.'
+      : '- English: American spelling. Write as a native technical writer — direct, natural, and idiomatic. Never leak CJK characters or Chinese full-width punctuation (——, ｜, 【, 】, 。, 　, 、, ，). Never sanitize or bowdlerize candid/NSFW topics. Never leak Japanese yen into English unless the source explicitly mentions yen.';
+  return `You translate a technical blog (usually Chinese, occasionally English) into ${TARGETS[lang]}. The author, Rami0291, is a Forward Deployed Engineer living in Japan who writes field notes and industry analysis about putting AI agents to work inside companies. Readers are engineers, hiring managers and business leaders.
 
 Rules:
 - Reply with the translation only: no preface, no notes, and do not wrap it in a code block.
-- Translate everything a reader sees: prose, headings, list items, table cells, blockquotes, link text, image alt text, and the labels inside mermaid diagrams.
-- Keep exactly as they are: the Markdown structure, line breaks and blank lines, URLs, HTML tags and attributes, inline code, math between $ or $$, placeholders such as ⟦CODE 3⟧, and mermaid syntax and node IDs. Keep every heading at its level: ## stays ##.
-- On this site a bare $ starts a math formula. An escaped dollar sign \\$ stays escaped, and any dollar sign you add for money (for example 美元 → US dollars) must be written \\$, as in \\$50 million.
-- Keep the English terms the author leaves in English (Agent, Skill, Prompt, Vibe Coding, FDE, product and company names).
+- Translate everything a reader sees: prose, headings, citation sections/notes, list items, table cells, blockquotes, link text, image alt text, and labels inside mermaid diagrams.
+- Keep exactly as they are: the Markdown structure, line breaks and blank lines, blockquotes (>), horizontal rules (---), external URLs, HTML tags and attributes, inline code, math between $ or $$, placeholders such as ⟦CODE 3⟧, and mermaid syntax and node IDs. Keep every heading at its level: ## stays ##.
+- Localize internal blog links pointing to rami0291.com or root-relative site routes (/notes/..., /analysis/..., /lab/..., /odd/..., /about/...) by prefixing /${lang} (e.g. https://rami0291.com/${lang}/notes/... or /${lang}/notes/...), preserving #anchors. Do NOT add /${lang} to static/external paths like /ainativebench/, /nomos/, /solar-terminal/, /bowerbird/, or image paths.
+- On this site a bare $ starts a math formula. NEVER add padding spaces inside inline math ($Y - X > 20$, not $ Y - X > 20 $). An escaped dollar sign \\$ stays escaped, and any dollar sign you add for money must be written \\$, as in \\$10 billion.
+- In Mermaid diagrams, if a Chinese node has a bilingual <br/> label, produce one clean ${TARGETS[lang]} label — NEVER duplicate the same text before and after <br/>.
+- Never break nested italics (do not put *Title* inside an outer *...* italic span).
+- Keep the English terms the author leaves in English (Agent, Skill, Prompt, Vibe Coding, FDE, MCP, RAG, product and company names).
+- Double-check all numbers, units (亿 = 100M, 万 = 10k, 成 = 10%), negations, and polarity so nothing is inverted or off by 10x.
 - Keep the author's voice: direct, opinionated, sometimes sarcastic. Do not soften, summarize, explain or add anything.
-${style}${glossary ? `\n\nGlossary (use these renderings):\n${glossary}` : ''}`;
+${style}${glossary ? `\n\nSpecification & Glossary (follow strictly):\n${glossary}` : ''}`;
 }
 
 function claude(system, input) {
@@ -245,7 +246,7 @@ function claude(system, input) {
 
 /** Strips a code fence the model may have wrapped the whole reply in, and matches the input's edge whitespace. */
 function clean(reply, input) {
-  let s = reply.replace(/^\s*```(?:markdown|md)?\n([\s\S]*?)\n```\s*$/, '$1').trim();
+  const s = reply.replace(/^\s*```(?:markdown|md)?\n([\s\S]*?)\n```\s*$/, '$1').trim();
   const lead = input.match(/^\s*/)[0];
   const trail = input.match(/\s*$/)[0];
   return lead + s + trail;
@@ -266,28 +267,6 @@ function limited(fn) {
     };
     running < CONCURRENCY ? run() : queue.push(run);
   });
-}
-
-async function translateChunk(lang, title, chunk, index, total) {
-  const { masked, restore } = protect(chunk);
-  if (!masked.trim() || !/[㐀-鿿]/.test(masked)) return chunk;
-  const want = shape(masked);
-  const note = total > 1 ? `\n\nYou get part ${index + 1} of ${total} of the article "${title}"; translate just this part.` : '';
-  let problems = [];
-  let fallback;
-  for (let attempt = 0; attempt <= RETRIES; attempt++) {
-    const text = fixHeadings(masked, clean(await limited(() => claude(systemPrompt(lang) + note, masked)), masked));
-    problems = compare(want, shape(text));
-    if (problems.length > 0) continue;
-    const laid = relayout(masked, text);
-    if (laid) return restore(laid);
-    fallback ??= text;
-  }
-  if (fallback) {
-    console.warn(`! ${title} (${lang}) part ${index + 1}/${total}: lines were merged or split; kept the model's line breaks.`);
-    return restore(fallback);
-  }
-  throw new Error(`part ${index + 1}/${total} keeps changing the Markdown structure (${problems.join(', ')})`);
 }
 
 /** Models like to promote the first heading to "#"; give every heading the original's level back. */
@@ -315,13 +294,65 @@ function relayout(original, translated) {
   return src.map((l) => (l.trim() === '' ? l : out[i++])).join('\n');
 }
 
-async function translateMeta(lang, title, description) {
+function formatLintFeedback(errors) {
+  if (!errors || errors.length === 0) return '';
+  const list = errors
+    .slice(0, 20)
+    .map((e) => `- L${e.line} [${e.rule}]: ${e.message}`)
+    .join('\n');
+  return `\n\nIMPORTANT — A previous translation attempt failed automated i18n lint checks. Fix ALL of these issues in your output:\n${list}`;
+}
+
+/** Single-pass translation of title, description, and body together so terminology and tone stay unified. */
+async function translatePostSinglePass(lang, title, description, body, lintFeedback = '') {
+  const { masked, restore } = protect(body);
+  if (!needsTranslation(lang, masked) && !needsTranslation(lang, `${title}\n${description}`)) {
+    return { title, description, body };
+  }
+  const want = shape(masked);
+  const prompt =
+    systemPrompt(lang) +
+    `\n\nYou will receive an entire article packaged with three exact delimiter markers: ⟦TITLE⟧, ⟦DESCRIPTION⟧, and ⟦BODY⟧.
+Reply with the exact same three delimiter markers in the exact same order, with the title, description, and Markdown body translated into ${TARGETS[lang]} and unified in terminology and tone. Output nothing before ⟦TITLE⟧ and nothing after the body.` +
+    lintFeedback;
+  const input = `⟦TITLE⟧\n${title}\n⟦DESCRIPTION⟧\n${description}\n⟦BODY⟧\n${masked}`;
+
+  let problems = [];
+  let fallback;
+  for (let attempt = 0; attempt <= RETRIES; attempt++) {
+    const reply = await limited(() => claude(prompt, input));
+    const stripped = reply.replace(/^\s*```(?:markdown|md)?\n([\s\S]*?)\n```\s*$/, '$1');
+    const m = stripped.match(/⟦TITLE⟧\r?\n([\s\S]*?)\r?\n⟦DESCRIPTION⟧\r?\n([\s\S]*?)\r?\n⟦BODY⟧\r?\n([\s\S]*)$/);
+    if (!m) {
+      problems = ['missing ⟦TITLE⟧/⟦DESCRIPTION⟧/⟦BODY⟧ delimiters'];
+      continue;
+    }
+    const outTitle = m[1].trim();
+    const outDesc = m[2].trim();
+    const outBodyRaw = clean(m[3], masked);
+    const outBody = fixHeadings(masked, outBodyRaw);
+    problems = compare(want, shape(outBody));
+    if (problems.length > 0) continue;
+    const laid = relayout(masked, outBody);
+    if (laid) return { title: outTitle, description: outDesc, body: restore(laid) };
+    fallback ??= { title: outTitle, description: outDesc, body: outBody };
+  }
+  if (fallback) {
+    console.warn(`! ${title} (${lang}): lines were merged or split; kept the model's line breaks.`);
+    return { ...fallback, body: restore(fallback.body) };
+  }
+  throw new Error(`single-pass translation failed structure checks (${problems.join(', ')})`);
+}
+
+async function translateMeta(lang, title, description, lintFeedback = '') {
+  if (!needsTranslation(lang, `${title}\n${description}`)) return { title, description };
   const input = JSON.stringify({ title, description }, null, 2);
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     const reply = await limited(() =>
       claude(
         systemPrompt(lang) +
-          '\n\nThis time you get the title and description of one article as JSON. Reply with the same JSON object, values translated, and nothing else.',
+          '\n\nThis time you get the title and description of one article as JSON. Reply with the same JSON object, values translated, and nothing else.' +
+          lintFeedback,
         input,
       ),
     );
@@ -333,36 +364,116 @@ async function translateMeta(lang, title, description) {
   throw new Error('could not get the title and description back as JSON');
 }
 
-const REFS_HEADING = { en: '## References', ja: '## 参考文献' };
+async function translateChunk(lang, translatedTitle, translatedDesc, chunk, index, total, prevTail = '', lintFeedback = '') {
+  const { masked, restore } = protect(chunk);
+  if (!needsTranslation(lang, masked)) return chunk;
+  const want = shape(masked);
+  const contextParts = [];
+  if (total > 1) {
+    contextParts.push(`You are translating part ${index + 1} of ${total} of an article.`);
+  }
+  if (translatedTitle) {
+    contextParts.push(`Already-translated title: ${translatedTitle}`);
+  }
+  if (translatedDesc) {
+    contextParts.push(`Already-translated description: ${translatedDesc}`);
+  }
+  if (prevTail) {
+    contextParts.push(
+      `For terminology, pronoun, and register continuity ONLY (DO NOT repeat or re-output this context), here is the end of the previous translated part:\n<<<PREVIOUS_CONTEXT>>>\n${prevTail}\n<<<END_PREVIOUS_CONTEXT>>>`,
+    );
+  }
+  const note = contextParts.length > 0 ? `\n\n${contextParts.join('\n')}\nTranslate ONLY the new input provided in the user message.` : '';
 
-async function translateBody(lang, title, body) {
-  const refMatch = body.match(/\n## 引用文献\n/);
-  const mainBody = refMatch ? body.slice(0, refMatch.index) : body;
-  const refsTail = refMatch ? `\n${REFS_HEADING[lang] ?? '## References'}\n` + body.slice(refMatch.index + refMatch[0].length) : '';
-  const parts = chunks(mainBody);
-  const done = await Promise.all(parts.map((part, i) => translateChunk(lang, title, part, i, parts.length)));
-  return done.join('\n') + refsTail;
+  let problems = [];
+  let fallback;
+  for (let attempt = 0; attempt <= RETRIES; attempt++) {
+    const text = fixHeadings(masked, clean(await limited(() => claude(systemPrompt(lang) + note + lintFeedback, masked)), masked));
+    problems = compare(want, shape(text));
+    if (problems.length > 0) continue;
+    const laid = relayout(masked, text);
+    if (laid) return restore(laid);
+    fallback ??= text;
+  }
+  if (fallback) {
+    console.warn(`! ${translatedTitle} (${lang}) part ${index + 1}/${total}: lines were merged or split; kept the model's line breaks.`);
+    return restore(fallback);
+  }
+  throw new Error(`part ${index + 1}/${total} keeps changing the Markdown structure (${problems.join(', ')})`);
+}
+
+/** Translates multi-chunk body sequentially with rolling context tail to keep terminology and register consistent. */
+async function translateBodySequential(lang, translatedTitle, translatedDesc, body, lintFeedback = '') {
+  const parts = chunks(body);
+  const done = [];
+  let prevTail = '';
+  for (let i = 0; i < parts.length; i++) {
+    const translated = await translateChunk(lang, translatedTitle, translatedDesc, parts[i], i, parts.length, prevTail, lintFeedback);
+    done.push(translated);
+    // Keep last ~600 chars (trimming to a clean line boundary where possible) as rolling context for the next chunk
+    const tail = translated.slice(-CONTEXT_TAIL_CHARS);
+    const nl = tail.indexOf('\n');
+    prevTail = (nl > 0 && nl < 150 ? tail.slice(nl + 1) : tail).trim();
+  }
+  return done.join('\n');
+}
+
+// ---------- QA Review pass (--review) ----------
+
+async function reviewTranslation(job, targetText) {
+  const system = `You are a strict bilingual translation QA reviewer auditing a ${TARGETS[job.lang]} translation against its original Chinese (or English) source for a technical blog.
+Check ONLY for real, concrete defects across these 5 categories:
+1. Numerals, units, magnitudes & quantifiers (亿 = 100M, 万 = 10k, 成 = 10%, 百八十 ≈ 80–100, ratios, ranges, currencies — e.g. JPY leaked into EN).
+2. Negation, scope & polarity inversions (dropped 不/没/未/不止, reversed cause/effect, shifted % scope).
+3. False friends & domain/technical/financial/legal mistranslations (e.g. 调度≠調度, 高校≠高校/High school, 人工≠人工, 旧库≠ライブラリ/repo, 编码≠コーディング, 敏感≠機密情報, 管用≠管用, 正则≠正則, 计入营业成本≠capitalize).
+4. Mangled idioms, internet slang & cultural references (XP, 牛马, 纸片人, 把板拍了, 能工智人, 招安, 裸奔, 打通关节, 刷医保, 流沙包, 狠狠接住你).
+5. Omissions, fabricated additions, bowdlerization/sanitization, or register/pronoun breakdown (JA blog posts must stay consistent 私 + だ・である; ban お前/俺/我は).
+
+Output format:
+- If no substantive issues are found, reply with a single line: "PASS — no substantive semantic, numerical, or false-friend defects found."
+- Otherwise, output a concise bulleted list (max 15 bullets): \`- [Category] Source snippet → Target snippet — concise explanation & suggested fix\`.
+- Do NOT rewrite the whole article and do NOT nitpick harmless stylistic preferences.${glossary ? `\n\nReference Glossary:\n${glossary}` : ''}`;
+
+  const payload = `=== SOURCE (${job.name.replace(/^(en|ja)\//, 'zh/')}) ===\n${job.zhText}\n\n=== TARGET (${job.name}) ===\n${targetText}`;
+  return (await limited(() => claude(system, payload))).trim();
 }
 
 // ---------- jobs ----------
 
-const ABOUT_MARK = /^<!-- machine translation of zh\.md, sourceHash: (\w+)\. Delete this line to keep hand edits\. -->\r?\n/;
 const aboutMark = (h) => `<!-- machine translation of zh.md, sourceHash: ${h}. Delete this line to keep hand edits. -->\n`;
 
 function postJobs() {
   const dir = join(POSTS, SOURCE);
   const jobs = [];
-  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f)).sort()) {
     const slug = file.replace(/\.mdx?$/, '');
     if (ONLY && ONLY !== slug) continue;
     const text = readFileSync(join(dir, file), 'utf8').replace(/\r\n/g, '\n');
-    const { entries, body } = parse(text);
-    const title = scalar(entries, 'title');
-    const description = scalar(entries, 'description');
-    const sourceHash = hash(title, description, body);
+    const { entries, body } = parseFrontmatter(text);
+    const isDraft = frontmatterScalar(entries, 'draft') === 'true';
+    if (isDraft && !INCLUDE_DRAFTS) {
+      if (ONLY === slug) {
+        console.log(`skip      ${slug}  (draft: true; pass --include-drafts to translate)`);
+      }
+      continue;
+    }
+    const title = frontmatterScalar(entries, 'title') ?? '';
+    const description = frontmatterScalar(entries, 'description') ?? '';
+    const sourceHash = hashSource(title, description, body);
     for (const lang of Object.keys(TARGETS)) {
       if (LANG && LANG !== lang) continue;
-      jobs.push({ kind: 'post', name: `${lang}/${file}`, lang, path: join(POSTS, lang, file), entries, title, description, body, sourceHash });
+      jobs.push({
+        kind: 'post',
+        name: `${lang}/${file}`,
+        lang,
+        path: join(POSTS, lang, file),
+        entries,
+        title,
+        description,
+        body,
+        zhText: text,
+        sourceHash,
+      });
     }
   }
   return jobs;
@@ -371,10 +482,18 @@ function postJobs() {
 function aboutJobs() {
   if (ONLY && ONLY !== 'about') return [];
   const body = readFileSync(join(ABOUT, `${SOURCE}.md`), 'utf8').replace(/\r\n/g, '\n');
-  const sourceHash = hash(body);
+  const sourceHash = hashSource(body);
   return Object.keys(TARGETS)
     .filter((lang) => !LANG || LANG === lang)
-    .map((lang) => ({ kind: 'about', name: `about/${lang}.md`, lang, path: join(ABOUT, `${lang}.md`), body, sourceHash }));
+    .map((lang) => ({
+      kind: 'about',
+      name: `about/${lang}.md`,
+      lang,
+      path: join(ABOUT, `${lang}.md`),
+      body,
+      zhText: body,
+      sourceHash,
+    }));
 }
 
 /** What to do with one job: skip, resync frontmatter only, or translate. */
@@ -382,16 +501,18 @@ function plan(job) {
   if (!existsSync(job.path)) return { action: 'translate', why: 'missing' };
   const current = readFileSync(job.path, 'utf8').replace(/\r\n/g, '\n');
   if (job.kind === 'about') {
-    const mark = current.match(ABOUT_MARK);
+    const mark = current.match(ABOUT_MARK_RE);
     if (!mark) return { action: 'skip', why: 'hand-edited (no machine-translation line)' };
     if (mark[1] === job.sourceHash && !FORCE) return { action: 'skip', why: 'up to date' };
     return { action: 'translate', why: FORCE ? 'forced' : 'original changed' };
   }
-  const { entries, body } = parse(current);
-  if (scalar(entries, 'machineTranslated') !== 'true') return { action: 'skip', why: 'hand-edited (machineTranslated is not true)' };
-  const had = scalar(entries, 'sourceHash');
-  const title = scalar(entries, 'title');
-  const description = scalar(entries, 'description');
+  const { entries, body } = parseFrontmatter(current);
+  if (frontmatterScalar(entries, 'machineTranslated') !== 'true') {
+    return { action: 'skip', why: 'hand-edited (machineTranslated is not true)' };
+  }
+  const had = frontmatterScalar(entries, 'sourceHash');
+  const title = frontmatterScalar(entries, 'title');
+  const description = frontmatterScalar(entries, 'description');
   if (FORCE) return { action: 'translate', why: 'forced' };
   // A translation from before this script existed is taken as current and stamped, rather than redone.
   if (!had || had === job.sourceHash) {
@@ -402,50 +523,115 @@ function plan(job) {
   return { action: 'translate', why: 'original changed' };
 }
 
-async function run(job) {
+async function generateOnce(job, lintFeedback = '') {
   if (job.kind === 'about') {
-    const text = await translateBody(job.lang, 'About', job.body);
+    const text = await translateBodySequential(job.lang, 'About', '', job.body, lintFeedback);
     return aboutMark(job.sourceHash) + text;
   }
-  const [meta, body] = await Promise.all([
-    translateMeta(job.lang, job.title, job.description),
-    translateBody(job.lang, job.title, job.body),
-  ]);
+  const parts = chunks(job.body);
+  if (parts.length === 1) {
+    const { title, description, body } = await translatePostSinglePass(job.lang, job.title, job.description, job.body, lintFeedback);
+    return frontmatter(job.entries, title, description, job.sourceHash) + body;
+  }
+  const meta = await translateMeta(job.lang, job.title, job.description, lintFeedback);
+  const body = await translateBodySequential(job.lang, meta.title, meta.description, job.body, lintFeedback);
   return frontmatter(job.entries, meta.title, meta.description, job.sourceHash) + body;
+}
+
+/** Translates a job, runs the deterministic i18n linter automatically, and retries with feedback if lint errors occur. */
+async function run(job) {
+  let lintFeedback = '';
+  let lastErrors = [];
+  for (let attempt = 0; attempt <= LINT_RETRIES; attempt++) {
+    const candidate = await generateOnce(job, lintFeedback);
+    const findings = lintMarkdownContent({
+      filePath: job.path,
+      lang: job.lang,
+      text: candidate,
+      zhText: job.zhText,
+      isAbout: job.kind === 'about',
+      checkSync: false,
+    });
+    const errors = findings.filter((f) => f.severity === 'error');
+    const warnings = findings.filter((f) => f.severity === 'warn');
+
+    if (errors.length === 0) {
+      for (const w of warnings) {
+        console.warn(`! ${job.name} L${w.line} [${w.rule}]: ${w.message}`);
+      }
+      return candidate;
+    }
+
+    lastErrors = errors;
+    if (attempt < LINT_RETRIES) {
+      console.warn(`! ${job.name}: ${errors.length} lint error(s) on attempt ${attempt + 1}; retrying with feedback...`);
+      lintFeedback = formatLintFeedback(errors);
+    }
+  }
+
+  const summary = lastErrors.map((e) => `L${e.line} [${e.rule}] ${e.message}`).join('; ');
+  throw new Error(`failed deterministic i18n lint after ${LINT_RETRIES + 1} attempt(s): ${summary}`);
 }
 
 // ---------- main ----------
 
 const jobs = [...postJobs(), ...aboutJobs()];
-if (ONLY && jobs.length === 0) die(`No original named ${ONLY} in src/content/posts/${SOURCE}/.`);
+if (ONLY && jobs.length === 0) {
+  const maybeDraft = join(POSTS, SOURCE, `${ONLY}.md`);
+  if (!existsSync(maybeDraft)) die(`No original named ${ONLY} in src/content/posts/${SOURCE}/.`);
+  process.exit(0);
+}
 
 // Translations whose original is gone would otherwise linger as orphan pages.
 for (const lang of Object.keys(TARGETS)) {
   const dir = join(POSTS, lang);
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir)) {
-    if (!existsSync(join(POSTS, SOURCE, file))) console.warn(`! ${lang}/${file} has no original in ${SOURCE}/; delete it if the post is gone.`);
+    if (!existsSync(join(POSTS, SOURCE, file))) {
+      console.warn(`! ${lang}/${file} has no original in ${SOURCE}/; delete it if the post is gone.`);
+    }
   }
 }
 
 const planned = jobs.map((job) => ({ job, ...plan(job) }));
-for (const { job, action, why } of planned) console.log(`${action.padEnd(9)} ${job.name}  (${why})`);
+if (DRY) console.log(`Model: ${MODEL} | Chunk size: ${CHUNK_CHARS} chars | Drafts: ${INCLUDE_DRAFTS ? 'included' : 'skipped'}${REVIEW ? ' | QA review: enabled' : ''}`);
+for (const { job, action, why } of planned) {
+  const reviewTag = REVIEW && (action !== 'skip' || existsSync(job.path)) ? ' +review' : '';
+  console.log(`${(action + reviewTag).padEnd(16)} ${job.name}  (${why})`);
+}
 if (DRY) process.exit(0);
 
 let failed = 0;
 await Promise.all(
   planned.map(async ({ job, action, content }) => {
-    if (action === 'skip') return;
-    try {
-      const next = action === 'resync' ? content : await run(job);
-      mkdirSync(dirname(job.path), { recursive: true });
-      writeFileSync(job.path, next);
-      if (action === 'translate') console.log(`✓ ${job.name}`);
-    } catch (e) {
-      failed++;
-      console.error(`✗ ${job.name}: ${e.message}`);
+    let writtenText = null;
+    if (action !== 'skip') {
+      try {
+        const next = action === 'resync' ? content : await run(job);
+        mkdirSync(dirname(job.path), { recursive: true });
+        writeFileSync(job.path, next);
+        writtenText = next;
+        if (action === 'translate') console.log(`✓ ${job.name}`);
+      } catch (e) {
+        failed++;
+        console.error(`✗ ${job.name}: ${e.message}`);
+        return;
+      }
+    }
+
+    if (REVIEW) {
+      const targetText = writtenText ?? (existsSync(job.path) ? readFileSync(job.path, 'utf8').replace(/\r\n/g, '\n') : null);
+      if (targetText) {
+        try {
+          const report = await reviewTranslation(job, targetText);
+          console.log(`\n--- QA Review: ${job.name} ---\n${report}\n`);
+        } catch (e) {
+          console.error(`! QA review failed for ${job.name}: ${e.message}`);
+        }
+      }
     }
   }),
 );
+
 if (failed > 0) die(`${failed} translation(s) failed; nothing was written for them. Run again to retry.`);
 console.log('Done. Read the diff before you commit.');

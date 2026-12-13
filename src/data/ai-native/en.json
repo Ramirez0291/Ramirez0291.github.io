@@ -2,7 +2,7 @@
   "meta": {
     "title": "AI-Native Two-Axis Diagnosis",
     "description": "A two-axis self-assessment of digital maturity against AI adoption. Scores are checked against evidence and anti-patterns, and you get a diagnosis report you can take straight into a meeting.",
-    "eyebrow": "Deploying AI Agents · Self-assessment",
+    "eyebrow": "AI Agent Deployment Course · Self-assessment",
     "lead": "Put a number on how AI-native your organization really is.",
     "back": "Back to tools and projects",
     "noscript": "This diagnosis needs JavaScript to calculate your scores.",
@@ -214,7 +214,7 @@
   "items": {
     "y1": {
       "name": "Access policy and enterprise infrastructure",
-      "focus": "The first line between a pickup team and a professional outfit: ① central accounts and billing　② contract terms that keep your data out of training　③ SSO with admin-controlled permissions and feature switches　④ audit logs　⑤ controllable data retention. 1 of these is about 25%, 2–3 about 50%, 4 about 75%, and only all 5 make 100%.",
+      "focus": "The first line between a pickup team and a professional outfit: ① central accounts and billing, ② contract terms that keep your data out of training, ③ SSO with admin-controlled permissions and feature switches, ④ audit logs, ⑤ controllable data retention. 1 item counts for 25%, 2–3 count for 50%, 4 count for 75%, and only all 5 count for 100%.",
       "a": [
         "Either AI is banned across the board, or staff run company data through personal free accounts, completely exposed.",
         "A team plan: central billing and no training on your data, but no SSO, audit logs or other controls (2–3 of ①–⑤).",
@@ -329,7 +329,7 @@
     "a4": {
       "t": "Day-one autonomy without hard limits",
       "q": "Did your AI support bot or agent get permission to issue refunds, change prices or delete data on launch day, without hard limits (amount caps, action allowlists, rollback)?",
-      "why": "One prompt injection or hallucination and you're paying out real money. If the action can't be rolled back, nobody can own the fallout. Remember: \"don't exceed 5,000 yen\" written in a prompt is only a suggestion to the model.",
+      "why": "One prompt injection or hallucination and you're paying out real money. If the action can't be rolled back, nobody can own the fallout. Remember: \"don't exceed $30\" written in a prompt is only a suggestion to the model.",
       "fix": "Run shadow mode first (suggest, don't execute) and build accuracy on real traffic. Then grant autonomy by amount and risk (small amounts automatic, large ones to a human). Hard limits belong in code and permissions, never only in the prompt. Every action must be auditable and reversible."
     },
     "a5": {

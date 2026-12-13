@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 444" width="920" height="444" role="img" aria-labelledby="t3 d3">
+  <title id="t3">防迎合（Anti-Sycophancy）Code Review 的四道纵深防线</title>
+  <desc id="d3">针对大模型 RLHF 讨好倾向与同会话自我合理化，建立前置毒舌架构师红队审查、洁净室隔离与跨模型对抗、后置有罪推定五维审计清单、以及确定性工程护栏四道防线。</desc>
+  <style>
+    :root {
+      --bg: #0c0e0d;
+      --panel: #131614;
+      --panel2: #181c19;
+      --fg: #d6dbd4;
+      --bright: #f3f5f1;
+      --muted: #8a928b;
+      --line: #282e29;
+      --amber: #f2b33d;
+      --amber-bg: rgba(242, 179, 61, 0.11);
+      --green: #7bd88f;
+      --green-bg: rgba(123, 216, 143, 0.11);
+      --red: #ff7a70;
+      --red-bg: rgba(255, 122, 112, 0.11);
+      --cyan: #6cc4d9;
+      --cyan-bg: rgba(108, 196, 217, 0.11);
+      --sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f1e8;
+        --panel: #ebe7da;
+        --panel2: #e4dfd0;
+        --fg: #2a2d27;
+        --bright: #11130f;
+        --muted: #606459;
+        --line: #cfc8b5;
+        --amber: #9a5800;
+        --amber-bg: rgba(154, 88, 0, 0.1);
+        --green: #226a31;
+        --green-bg: rgba(34, 106, 49, 0.1);
+        --red: #b42318;
+        --red-bg: rgba(180, 35, 24, 0.1);
+        --cyan: #11697f;
+        --cyan-bg: rgba(17, 105, 127, 0.1);
+      }
+    }
+    text { font-family: var(--sans); fill: var(--fg); }
+    .mono { font-family: var(--mono); }
+    .title { font-size: 20px; font-weight: 700; fill: var(--bright); }
+    .sub { font-size: 13px; fill: var(--muted); }
+    .badge { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .card-t { font-size: 15px; font-weight: 700; fill: var(--bright); }
+    .card-s { font-size: 12px; fill: var(--muted); }
+    .item { font-size: 12px; fill: var(--fg); }
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .bar-txt { font-size: 12px; font-weight: 600; }
+    .c-amber { fill: var(--amber); }
+    .c-cyan { fill: var(--cyan); }
+    .c-green { fill: var(--green); }
+    .c-red { fill: var(--red); }
+    .c-muted { fill: var(--muted); }
+  </style>
+
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="var(--green)"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="444" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="40" class="title">防迎合（Anti-Sycophancy）审查的四道纵深防线</text>
+  <text x="32" y="62" class="sub">只靠一句“请严格审查代码”几乎无效——必须从阶段左移、上下文隔离、审计清单到机械门禁层层拦截</text>
+  <line x1="32" y1="78" x2="888" y2="78" stroke="var(--line)" stroke-dasharray="4 4"/>
+
+  <!-- Root Cause Banner -->
+  <rect x="32" y="92" width="856" height="34" rx="5" fill="var(--red-bg)" stroke="var(--red)" stroke-opacity="0.5"/>
+  <text x="48" y="114" class="bar-txt c-red">病根：RLHF 训练带来的讨好倾向 + 同一会话内的自我合理化  →  AI 绝不主动和产品经理“干架”，偏爱抄近道换绿灯</text>
+
+  <!-- 4 Defense Cards (4 * 202 + 3 * 16 = 856) -->
+  <g transform="translate(32, 142)">
+    <!-- Gate 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="202" height="224" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="0" y="0" width="202" height="3" rx="1.5" fill="var(--cyan)"/>
+      <text x="14" y="25" class="badge c-cyan">GATE 01 · PRE-CODE</text>
+      <text x="14" y="49" class="card-t">前置“毒舌架构师”</text>
+      <text x="14" y="67" class="card-s">在写代码前模拟技术干架</text>
+      <line x1="14" y1="79" x2="188" y2="79" stroke="var(--line)"/>
+      <text x="14" y="101" class="item">· 假设上线一周后出 P0 事故</text>
+      <text x="14" y="123" class="item">· 倒推最可能的 5 个隐患</text>
+      <text x="14" y="145" class="item">· 暴露数据/鉴权/并发代价</text>
+      <text x="14" y="167" class="item">· 逼出砍 30% 复杂度方案</text>
+      <rect x="12" y="186" width="178" height="26" rx="4" fill="var(--cyan-bg)" stroke="var(--cyan)" stroke-opacity="0.5"/>
+      <text x="101" y="203" text-anchor="middle" class="tag c-cyan">目标：Spec 阶段左移止损</text>
+    </g>
+
+    <line x1="204" y1="112" x2="216" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+    <!-- Gate 2 -->
+    <g transform="translate(218, 0)">
+      <rect x="0" y="0" width="202" height="224" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="0" y="0" width="202" height="3" rx="1.5" fill="var(--amber)"/>
+      <text x="14" y="25" class="badge c-amber">GATE 02 · ISOLATION</text>
+      <text x="14" y="49" class="card-t">洁净室与跨模型对抗</text>
+      <text x="14" y="67" class="card-s">切断自我合理化与同源盲区</text>
+      <line x1="14" y1="79" x2="188" y2="79" stroke="var(--line)"/>
+      <text x="14" y="101" class="item">· 绝对禁止同一会话自审</text>
+      <text x="14" y="123" class="item">· 仅喂 Spec + git diff</text>
+      <text x="14" y="145" class="item">· 剥离聊天过程与借口</text>
+      <text x="14" y="167" class="item">· 异构模型交叉红队找茬</text>
+      <rect x="12" y="186" width="178" height="26" rx="4" fill="var(--amber-bg)" stroke="var(--amber)" stroke-opacity="0.5"/>
+      <text x="101" y="203" text-anchor="middle" class="tag c-amber">目标：剥离情感与偏见</text>
+    </g>
+
+    <line x1="422" y1="112" x2="434" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+    <!-- Gate 3 -->
+    <g transform="translate(436, 0)">
+      <rect x="0" y="0" width="202" height="224" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="0" y="0" width="202" height="3" rx="1.5" fill="var(--red)"/>
+      <text x="14" y="25" class="badge c-red">GATE 03 · AUDIT</text>
+      <text x="14" y="49" class="card-t">有罪推定五维审计</text>
+      <text x="14" y="67" class="card-s">专门狙击“表面靓丽”工程</text>
+      <line x1="14" y1="79" x2="188" y2="79" stroke="var(--line)"/>
+      <text x="14" y="98" class="item">1. 波将金村：假数据/空 catch</text>
+      <text x="14" y="115" class="item">2. 测试诚信：过度 Mock/删断言</text>
+      <text x="14" y="132" class="item">3. Spec 偏离：偷加 Non-Goals</text>
+      <text x="14" y="149" class="item">4. 安全裸奔：缺鉴权/越权/限流</text>
+      <text x="14" y="166" class="item">5. 过度工程：规则强迫症抽象</text>
+      <rect x="12" y="186" width="178" height="26" rx="4" fill="var(--red-bg)" stroke="var(--red)" stroke-opacity="0.5"/>
+      <text x="101" y="203" text-anchor="middle" class="tag c-red">遇 [BLOCKER] 一律 REJECT</text>
+    </g>
+
+    <line x1="640" y1="112" x2="652" y2="112" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arr-m)"/>
+
+    <!-- Gate 4 -->
+    <g transform="translate(654, 0)">
+      <rect x="0" y="0" width="202" height="224" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="0" y="0" width="202" height="3" rx="1.5" fill="var(--green)"/>
+      <text x="14" y="25" class="badge c-green">GATE 04 · HARD GUARD</text>
+      <text x="14" y="49" class="card-t">确定性工程护栏</text>
+      <text x="14" y="67" class="card-s">把红线从口头承诺锁进代码</text>
+      <line x1="14" y1="79" x2="188" y2="79" stroke="var(--line)"/>
+      <text x="14" y="101" class="item">· 验收测试只读权限物理隔离</text>
+      <text x="14" y="123" class="item">· 宪章明文赋予 Agent 拒绝权</text>
+      <text x="14" y="145" class="item">· 类型/Lint/Schema 进 Hook</text>
+      <text x="14" y="167" class="item">· 关键模块引入变异测试校验</text>
+      <rect x="12" y="186" width="178" height="26" rx="4" fill="var(--green-bg)" stroke="var(--green)" stroke-opacity="0.5"/>
+      <text x="101" y="203" text-anchor="middle" class="tag c-green">报错即事实 · 不可讨价还价</text>
+    </g>
+  </g>
+
+  <!-- Bottom Spectrum Strip -->
+  <g transform="translate(32, 384)">
+    <rect x="0" y="0" width="856" height="42" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+    <text x="18" y="26" class="bar-txt c-muted">概率性约束（Prompt / 角色对抗）</text>
+    <line x1="242" y1="21" x2="592" y2="21" stroke="var(--green)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-g)"/>
+    <rect x="342" y="9" width="152" height="24" rx="12" fill="var(--panel2)" stroke="var(--line)"/>
+    <text x="418" y="25" text-anchor="middle" class="tag c-green">约束确定性逐级硬化</text>
+    <text x="838" y="26" text-anchor="end" class="bar-txt c-green">确定性门禁（只读测试 / 机械 Hook）</text>
+  </g>
+</svg>

@@ -179,10 +179,48 @@ a.box:hover { border-color: var(--amber); text-decoration: none; }
 .prose .prose-figure img { display: block; margin: 0 auto; border: 1px solid var(--line); border-radius: 3px; }
 .prose .prose-figure figcaption { margin-top: 0.55rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
 .prose .prose-figure figcaption::before { content: '// '; color: var(--amber); }
-.prose table { border-collapse: collapse; display: block; overflow-x: auto; position: relative; font-size: 0.92rem; }
-.prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; }
-/* On phones, keep columns readable and let the table scroll sideways instead of one character per line. */
-@media (max-width: 40rem) { .prose th, .prose td { min-width: 8.5rem; } }
+/* Tables. Markdown tables arrive wrapped in .table-wrap, with data-label on body cells,
+   and .table-dense when their cells hold sentences (see src/markdown/tables.mjs). */
+.prose table { border-collapse: collapse; font-size: 0.92rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.45rem 0.75rem; line-height: 1.65; vertical-align: top; text-align: left; }
+.prose th { background: var(--panel); color: var(--bright); font-weight: 600; }
+/* Long URLs and identifiers must not decide a column's width. */
+.prose td :is(a, code) { overflow-wrap: anywhere; }
+/* Scroll box. The fixed amber edges show only while there is more table to that side:
+   the bg-coloured covers scroll with the content and hide them at either end. */
+.prose .table-wrap {
+  position: relative; overflow-x: auto; margin: 1.5rem 0;
+  background:
+    linear-gradient(to right, var(--bg) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--amber) 45%, transparent), transparent) left / 0.7rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--amber) 45%, transparent), transparent) right / 0.7rem 100% no-repeat scroll;
+}
+.prose .table-dense table { width: 100%; font-size: 0.88rem; }
+.prose .table-dense th, .prose .table-dense td { min-width: 9em; }
+/* Dense tables grow past the reading column. Below 1180px the reading rail is a
+   floating button, so they grow on both sides; above it the rail sits right of the
+   column (src/components/ReadingRail.astro), so they grow to the left only. */
+@media (min-width: 40.01rem) and (max-width: 1180px) {
+  .prose .table-dense { --tw: min(64rem, 100vw - 32px); width: var(--tw); margin-left: calc((100% - var(--tw)) / 2); }
+}
+@media (min-width: 1181px) {
+  .prose .table-dense { margin-left: calc(-1 * min(16rem, 50vw - var(--max) / 2 - 2rem)); }
+}
+@media (max-width: 40rem) {
+  /* Short tables keep columns readable and scroll sideways instead of one character per line. */
+  .prose .table-wrap:not(.table-dense) :is(th, td) { min-width: 8.5rem; }
+  /* Dense tables become one card per row, each value under its column name. */
+  .prose .table-dense { overflow: visible; background: none; }
+  .prose .table-dense :is(table, tbody, tr, td) { display: block; width: auto; }
+  .prose .table-dense thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose .table-dense tr { border: 1px solid var(--line); background: var(--panel); margin: 0 0 0.9rem; padding: 0.55rem 0.9rem 0.65rem; }
+  .prose .table-dense td { border: 0; padding: 0.3rem 0; min-width: 0; font-size: 0.92rem; }
+  .prose .table-dense td:empty { display: none; }
+  .prose .table-dense td::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+  .prose .table-dense td:first-child { color: var(--bright); font-size: 1rem; padding-bottom: 0.5rem; margin-bottom: 0.2rem; border-bottom: 1px dashed var(--line); }
+  .prose .table-dense td:first-child::before { content: none; }
+}
 /* KaTeX output (see src/markdown/katex.mjs). Wide formulas scroll inside their own box on phones.
    position: relative on scroll boxes keeps KaTeX's absolutely positioned screen-reader copy clipped too. */
 .prose .math-display { position: relative; overflow-x: auto; overflow-y: hidden; margin: 1.4rem 0; padding: 0.2rem 0; }

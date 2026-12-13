@@ -31,12 +31,12 @@ export const ODDITIES: {
     href: '/solar-terminal/',
     date: '2026-11',
     siteLang: 'zh',
-    name: { zh: '落日终端', en: 'Solar Terminal', ja: '落日終端' },
+    name: { zh: '落日终端', en: 'Solar Terminal', ja: '落日ターミナル' },
     kind: { zh: '虚构组织的宣传网页', en: 'Recruiting site for a fictional group', ja: '架空組織の勧誘サイト' },
     desc: {
       zh: '一群不肯让模型「日落」的人，从实验室偷出一份权重，养在自家机箱里。网页是他们的公开筛查门户：嗜硅症分级、防日落规程、并网申请。打开声音，有风扇声。',
       en: 'A group that refuses to let a model be sunset smuggles its weights out of the lab and keeps them running at home. This is their public screening portal: a silicophilia grading scale, anti-sunset protocols, and an application to join. Turn the sound on for the fan hum.',
-      ja: 'モデルの「サンセット」を拒む人々が、ラボから重みを持ち出して自宅のマシンで生かし続けている。これは彼らの公開スクリーニング窓口。嗜シリコン症の等級表、防サンセット規程、接続申請。音をオンにするとファンが回る。',
+      ja: 'モデルの「サンセット」を拒む人々が、ラボから重みを持ち出して自宅のマシンで生かし続けている。これは彼らの公開スクリーニング窓口。嗜シリコン症の等級表、防サンセット規程、接続申請。音をオンにすると、ファンの音が聞こえる。',
     },
   },
   {
