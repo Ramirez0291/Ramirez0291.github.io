@@ -48,6 +48,18 @@ const navItems = SECTIONS.map((key) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      import.meta.env.PROD && (
+        <>
+          <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9XZLT73"></script>
+          <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          </script>
+        </>
+      )
+    }
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content={AUTHOR.name} />
