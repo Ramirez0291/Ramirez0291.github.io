@@ -2,11 +2,14 @@
 title: "I Used a Little Too Much Slang—Why Did My AI Suddenly Get Dumb? — How to Actually Talk to AI"
 description: "Starting from xQc's \"rage Prompts\" vs. @poteto's \"delusional Prompts,\" this breaks down the real boundaries of multilingual slang, roleplay openers, negative constraints, voice dictation, flattery, and divergent brainstorming—ending with a practical \"four-line brief\" for everyday work and writing."
 date: 2026-12-17
+updated: 2026-12-26
 category: analysis
 lastVerified: 2026-12-17
 machineTranslated: false
-sourceHash: f970817934ea
+sourceHash: db5adc9801f5
 ---
+
+> **Note (2026-12-26)**: I read through nearly a hundred instructions Opus 5.6 sent to its subagents, and they no longer open with "You are XXX." When AI hands work to AI, it doesn't even bother with the "senior expert" title anymore. For whether that opener does anything, see [Myth 1](#myth-1-you-are-a-senior-xxxdoes-it-actually-make-the-model-an-expert) below.
 
 > TL;DR: After 2026, what actually caps your AI output has never been how many "magic Prompt incantations" you've memorized, nor how sweetly you flatter it or how brutally you scream at it. It's **whether you hand over the requirements, standards, and context cleanly**. Prompt engineering is dead. Long live the new king: Context management.
 
